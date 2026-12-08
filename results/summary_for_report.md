@@ -1,0 +1,226 @@
+# Summary for report
+
+## Q1
+- Raw rows: 12684, columns: 26 (25 features + Y)
+- Class distribution (raw): 0 = 5474 (43.16%), 1 = 7210 (56.84%)
+- Exact duplicate rows (incl. Y): 74
+- Conflicting duplicate feature vectors (same features, different Y): 23 vectors, 46 rows, in 12 respondent groups
+- Missing values: car=12576 (99.15%), Bar=107 (0.84%), CoffeeHouse=217 (1.71%), CarryAway=151 (1.19%), RestaurantLessThan20=130 (1.02%), Restaurant20To50=189 (1.49%)
+- Audit flags: occupation: high cardinality; car: >50% missing; toCoupon_GEQ5min: constant; direction_opp: complement of direction_same
+- Removed exact duplicates before splitting: 74; clean rows: 12610
+- Pseudo-respondents: 567 groups; size min/median/max = 6/22/94; largest group share = 0.75%; groups containing both classes = 546
+- Main protocol group-aware: True (rule: >= 100 groups and no group > 5% of rows)
+- Education order used: Some High School < High School Graduate < Some college - no degree < Associates degree < Bachelors degree < Graduate degree (Masters or Doctorate)
+- Partitions: train: 7623 rows (60.5%), class1 56.50%, 343 groups; val: 2396 rows (19.0%), class1 58.39%, 110 groups; test: 2591 rows (20.5%), class1 56.00%, 114 groups
+- Group overlap between partitions: 0 (asserted); tuning folds: 5 group-aware folds on Train (saved)
+- Audit decisions (train): dropped ['car', 'toCoupon_GEQ5min', 'direction_opp']; hold on val: {'car': True, 'toCoupon_GEQ5min': True, 'direction_opp': True}
+- Highest Cramér's V pairs (Train): direction_same-direction_opp=1.000, destination-time=0.844, weather-temperature=0.621, destination-passenger=0.540, destination-direction_same=0.527, destination-direction_opp=0.527
+- Class-proportion deviation (pp, 200 seeds) mean/max per method on test partition: group_random: 1.403/4.983; group_stratified: 1.436/4.938; random: 0.679/2.680; stratified: 0.016/0.016
+- CV fold deviation (pp) mean/max: group_random: 1.334/5.556; group_stratified: 1.354/6.390; random: 0.707/2.791; stratified: 0.019/0.024
+- Small-sample stress (max deviation pp): n=200 random: 17.50; n=200 stratified: 1.50; n=500 random: 13.40; n=500 stratified: 0.60; n=1000 random: 8.90; n=1000 stratified: 0.30; n=5000 random: 4.24; n=5000 stratified: 0.06
+- Leakage A: target-derived feature | LR | valid: CV Macro-F1 0.659 ± 0.017, CV ROC-AUC 0.719 ± 0.022, Val Macro-F1 0.674, Val ROC-AUC 0.727
+- Leakage A: target-derived feature | LR | INVALID_rate_on_all_rows: CV Macro-F1 0.736 ± 0.018, CV ROC-AUC 0.817 ± 0.020, Val Macro-F1 0.741, Val ROC-AUC 0.830
+- Leakage B: feature selection (real+noise) | LR | valid: CV Macro-F1 0.658 ± 0.020, CV ROC-AUC 0.717 ± 0.024
+- Leakage B: feature selection (real+noise) | LR | INVALID_select_on_all_rows: CV Macro-F1 0.663 ± 0.019, CV ROC-AUC 0.722 ± 0.024
+- Leakage B: feature selection (noise only) | LR | valid: CV Macro-F1 0.466 ± 0.016, CV ROC-AUC 0.501 ± 0.014
+- Leakage B: feature selection (noise only) | LR | INVALID_select_on_all_rows: CV Macro-F1 0.497 ± 0.014, CV ROC-AUC 0.567 ± 0.016
+- Leakage C: preprocessing on all rows | LR | valid: CV Macro-F1 0.653 ± 0.017, CV ROC-AUC 0.710 ± 0.022, Val Macro-F1 0.671, Val ROC-AUC 0.717
+- Leakage C: preprocessing on all rows | LR | INVALID_scale_on_all_rows: CV Macro-F1 0.653 ± 0.017, CV ROC-AUC 0.710 ± 0.023
+- Leakage C: preprocessing on all rows | kNN (k=5) | valid: CV Macro-F1 0.625 ± 0.014, CV ROC-AUC 0.664 ± 0.016, Val Macro-F1 0.624, Val ROC-AUC 0.679
+- Leakage C: preprocessing on all rows | kNN (k=5) | INVALID_scale_on_all_rows: CV Macro-F1 0.626 ± 0.014, CV ROC-AUC 0.664 ± 0.015
+- Leakage D: group leakage | LR | valid: CV Macro-F1 0.653 ± 0.017, CV ROC-AUC 0.710 ± 0.022
+- Leakage D: group leakage | LR | INVALID_row_level_folds: CV Macro-F1 0.681 ± 0.011, CV ROC-AUC 0.746 ± 0.010
+- Leakage D: group leakage | kNN (k=5) | valid: CV Macro-F1 0.625 ± 0.014, CV ROC-AUC 0.664 ± 0.016
+- Leakage D: group leakage | kNN (k=5) | INVALID_row_level_folds: CV Macro-F1 0.656 ± 0.009, CV ROC-AUC 0.709 ± 0.007
+- Leakage D: group leakage | RF (default) | valid: CV Macro-F1 0.683 ± 0.015, CV ROC-AUC 0.747 ± 0.017
+- Leakage D: group leakage | RF (default) | INVALID_row_level_folds: CV Macro-F1 0.737 ± 0.012, CV ROC-AUC 0.814 ± 0.007
+- Failure-mode evidence: LR: row-level minus group-aware CV Macro-F1 = 0.0280 (Macro-F1 gap)
+- Failure-mode evidence: kNN (k=5): row-level minus group-aware CV Macro-F1 = 0.0309 (Macro-F1 gap)
+- Failure-mode evidence: RF (default): row-level minus group-aware CV Macro-F1 = 0.0543 (Macro-F1 gap)
+- Failure-mode evidence: stratified split of raw data, val = 26.0000 (rows with exact feature duplicate in train)
+- Failure-mode evidence: stratified split of raw data, test = 25.0000 (rows with exact feature duplicate in train)
+- Failure-mode evidence: group_stratified split of raw data, val = 0.0000 (rows with exact feature duplicate in train)
+- Failure-mode evidence: group_stratified split of raw data, test = 0.0000 (rows with exact feature duplicate in train)
+- Failure-mode evidence: best of 24 LR configs chosen on Val half A, minus its score on half B (mean of 50 group halvings) = 0.0140 (Macro-F1 optimism)
+- Failure-mode evidence: config chosen by CV on Train: score on half A minus half B (mean of 50 halvings) = -0.0008 (Macro-F1 optimism)
+- Failure-mode evidence: INVALID respondent rate minus valid target encoding, CV Macro-F1 = 0.0772 (Macro-F1 gap)
+- TODO(student): interpret
+
+## Q2
+- Tuning: GridSearchCV, 5 saved group-aware folds on Train, refit=Macro-F1; LR convergence warnings over the 24-config grid refit on Train: 0
+- logistic_regression: best {'model__C': 0.1, 'model__class_weight': None, 'preprocess__name': 'ordinal_numeric'}; CV Macro-F1 0.665 ± 0.020, CV accuracy 0.676 ± 0.020, CV ROC-AUC 0.722 ± 0.024, train Macro-F1 0.682
+- naive_bayes: best {'variant': 'categorical', 'model__alpha': 0.01, 'model__fit_prior': True}; CV Macro-F1 0.648 ± 0.010, CV accuracy 0.659 ± 0.010, CV ROC-AUC 0.692 ± 0.022, train Macro-F1 0.666
+- knn: best {'model__metric': 'manhattan', 'model__n_neighbors': 21, 'model__weights': 'distance', 'preprocess__name': 'ordinal_numeric'}; CV Macro-F1 0.655 ± 0.005, CV accuracy 0.670 ± 0.006, CV ROC-AUC 0.720 ± 0.014, train Macro-F1 0.997
+- dummy_most_frequent: best {}; CV Macro-F1 0.361 ± 0.007, CV accuracy 0.565 ± 0.018, CV ROC-AUC 0.500 ± 0.000, train Macro-F1 0.361
+- dummy_stratified: best {}; CV Macro-F1 0.496 ± 0.009, CV accuracy 0.504 ± 0.008, CV ROC-AUC 0.496 ± 0.009, train Macro-F1 0.499
+- Val dummy: accuracy 0.584, Macro-F1 0.369, balanced acc 0.500, ROC-AUC 0.500, PR-AUC(1) 0.584, PR-AUC(0) 0.416, Brier 0.416, recall0 0.000, recall1 1.000
+- Val logistic_regression: accuracy 0.692, Macro-F1 0.674, balanced acc 0.672, ROC-AUC 0.727, PR-AUC(1) 0.751, PR-AUC(0) 0.649, Brier 0.206, recall0 0.550, recall1 0.794
+- Val naive_bayes: accuracy 0.657, Macro-F1 0.635, balanced acc 0.634, ROC-AUC 0.703, PR-AUC(1) 0.745, PR-AUC(0) 0.602, Brier 0.222, recall0 0.494, recall1 0.773
+- Val knn: accuracy 0.686, Macro-F1 0.665, balanced acc 0.663, ROC-AUC 0.734, PR-AUC(1) 0.777, PR-AUC(0) 0.660, Brier 0.204, recall0 0.525, recall1 0.801
+- Threshold logistic_regression default (t=0.50): Val Macro-F1 0.674, accuracy 0.692
+- Threshold logistic_regression oof_tuned (t=0.53): Val Macro-F1 0.673, accuracy 0.685
+- Threshold knn default (t=0.50): Val Macro-F1 0.665, accuracy 0.686
+- Threshold knn oof_tuned (t=0.54): Val Macro-F1 0.672, accuracy 0.684
+- Resampling logistic_regression none: CV Macro-F1 0.665, Val Macro-F1 0.674, Val acc 0.692, Val recall0 0.550
+- Resampling logistic_regression class_weight_balanced: CV Macro-F1 0.663, Val Macro-F1 0.676, Val acc 0.682, Val recall0 0.648
+- Resampling logistic_regression random_oversampling: CV Macro-F1 0.665, Val Macro-F1 0.675, Val acc 0.682, Val recall0 0.652
+- Resampling logistic_regression random_undersampling: CV Macro-F1 0.661, Val Macro-F1 0.672, Val acc 0.679, Val recall0 0.645
+- Resampling knn none: CV Macro-F1 0.655, Val Macro-F1 0.665, Val acc 0.686, Val recall0 0.525
+- Resampling knn random_oversampling: CV Macro-F1 0.658, Val Macro-F1 0.681, Val acc 0.689, Val recall0 0.645
+- Resampling knn random_undersampling: CV Macro-F1 0.662, Val Macro-F1 0.670, Val acc 0.678, Val recall0 0.634
+- Induced imbalance class0=43.5% LR weight=None: Val acc 0.692, Macro-F1 0.674, recall0 0.550 (dummy acc 0.584)
+- Induced imbalance class0=43.5% LR weight=balanced: Val acc 0.682, Macro-F1 0.676, recall0 0.648 (dummy acc 0.584)
+- Induced imbalance class0=30.0% LR weight=None: Val acc 0.669, Macro-F1 0.599, recall0 0.300 (dummy acc 0.584)
+- Induced imbalance class0=30.0% LR weight=balanced: Val acc 0.677, Macro-F1 0.671, recall0 0.641 (dummy acc 0.584)
+- Induced imbalance class0=20.0% LR weight=None: Val acc 0.619, Macro-F1 0.476, recall0 0.115 (dummy acc 0.584)
+- Induced imbalance class0=20.0% LR weight=balanced: Val acc 0.684, Macro-F1 0.676, recall0 0.641 (dummy acc 0.584)
+- Induced imbalance class0=10.0% LR weight=None: Val acc 0.586, Macro-F1 0.375, recall0 0.006 (dummy acc 0.584)
+- Induced imbalance class0=10.0% LR weight=balanced: Val acc 0.667, Macro-F1 0.658, recall0 0.606 (dummy acc 0.584)
+- Induced imbalance class0=5.0% LR weight=None: Val acc 0.584, Macro-F1 0.369, recall0 0.000 (dummy acc 0.584)
+- Induced imbalance class0=5.0% LR weight=balanced: Val acc 0.671, Macro-F1 0.660, recall0 0.594 (dummy acc 0.584)
+- Finalized candidate (rule: best CV Macro-F1): logistic_regression; misclassified Val rows: 737 (FP 449, FN 288); near_threshold 309, high_confidence 40, conflicting_duplicate_in_train 0, rare_category 84
+- Manual error categories are filled in error_sample_15.csv for the 15 sampled misclassified Val rows.
+
+## Q3
+- Shape: 21263 rows, 81 features (+ critical_temp, material group id); missing values total: 0
+- Exact duplicate feature rows (excl. first): 6093; duplicated feature vectors with >1 distinct Tc: 2374
+- Unique materials: 15542; rows per material min/median/max = 1/1/110; materials with >1 row: 2261
+- Partitions (group-aware by material, no overlap asserted): {'train': 12694, 'val': 4295, 'test': 4274}; materials train/val = 9324/3109
+- Train Tc: min 0.000 K, max 143.0 K, mean 34.46, median 20.00, skewness 0.866 (log1p: -0.321); Tc < 1 K: 607; Tc > 77 K: 2291
+- Train correlation pairs: |r| > 0.95: 30, |r| > 0.9: 75 (of 3240)
+- Condition number of standardized Train design matrix: 784.7
+- VIF (top-10 target-correlated): wtd_std_ThermalConductivity=161.5, range_ThermalConductivity=310.4, std_ThermalConductivity=433.6, range_atomic_radius=152.5, wtd_mean_Valence=5260.6, wtd_entropy_atomic_mass=149.6, wtd_gmean_Valence=4473.4, wtd_entropy_atomic_radius=326.5, range_fie=263.6, mean_Valence=2922.3
+- Outliers (Train, reported not removed): rows with any |robust z| > 5: 6810 of 12694; features with MAD = 0 skipped: 0; target IQR outliers (> 146.9 K): 0
+- Group leakage demo RF valid_GroupKFold: CV RMSE 10.399 ± 0.498 K, CV R2 0.907
+- Group leakage demo RF INVALID_row_level_KFold: CV RMSE 9.756 ± 0.416 K, CV R2 0.919
+- dummy (best {}): train RMSE 34.248; CV MAE 29.282 ± 0.731, CV RMSE 34.244 ± 0.700, CV R2 -0.000 ± 0.000; Val MAE 29.424, RMSE 34.378, R2 -0.000 (Kelvin)
+- ols (best {}): train RMSE 17.318; CV MAE 13.427 ± 0.312, CV RMSE 17.545 ± 0.411, CV R2 0.737 ± 0.010; Val MAE 13.541, RMSE 18.140, R2 0.722 (Kelvin)
+- hist_gradient_boosting (best {}): train RMSE 8.282; CV MAE 6.845 ± 0.139, CV RMSE 10.801 ± 0.217, CV R2 0.900 ± 0.005; Val MAE 7.121, RMSE 11.188, R2 0.894 (Kelvin)
+- ridge (best {'model__alpha': 0.05623413251903491}): train RMSE 17.318; CV MAE 13.426 ± 0.311, CV RMSE 17.545 ± 0.409, CV R2 0.737 ± 0.010; Val MAE 13.540, RMSE 18.141, R2 0.722 (Kelvin)
+- lasso (best {'model__alpha': 0.00039810717055349735}): train RMSE 17.319; CV MAE 13.423 ± 0.312, CV RMSE 17.544 ± 0.408, CV R2 0.737 ± 0.010; Val MAE 13.538, RMSE 18.145, R2 0.721 (Kelvin)
+- decision_tree (best {'max_depth': 15, 'min_samples_leaf': 5}): train RMSE 7.613; CV MAE 7.697 ± 0.364, CV RMSE 13.394 ± 0.696, CV R2 0.846 ± 0.018; Val MAE 7.544, RMSE 13.182, R2 0.853 (Kelvin)
+- random_forest (best {'max_features': 0.33, 'min_samples_leaf': 1}): train RMSE 5.086; CV MAE 6.062 ± 0.233, CV RMSE 10.366 ± 0.505, CV R2 0.908 ± 0.009; Val MAE 5.930, RMSE 10.033, R2 0.915 (Kelvin)
+- DT depth curve: CV RMSE minimum at depth 13 (13.734 K); train RMSE at depth 25: 4.182 K
+- Polynomial curve (train/CV/Val RMSE): deg 1: 21.83/21.89/21.95; deg 2: 19.55/19.79/20.09; deg 3: 17.10/17.87/18.14; deg 4: 15.61/19.16/17.67
+- Feature-count curve OLS (train/CV/Val RMSE): k=1: 23.78/23.79/23.94; k=2: 23.76/23.79/23.89; k=5: 22.36/22.40/22.20; k=10: 21.83/21.89/21.95; k=20: 20.87/20.97/20.78; k=40: 19.04/19.24/19.46; k=81: 17.29/17.54/18.14
+- ridge: best alpha 0.05623 (CV RMSE 17.545 ± 0.409), 1-SE alpha 17.78
+- lasso: best alpha 0.0003981 (CV RMSE 17.544 ± 0.408), 1-SE alpha 0.01585
+- Lasso ConvergenceWarnings over the alpha path (full Train): 0
+- Non-zero coefficients: OLS 81, Ridge 81, Lasso(best) 80 of 81
+- atomic_mass family coefficient std (30 group bootstraps) OLS mean 2.731, Ridge mean 2.707, Lasso mean 2.698
+- Lasso features selected in 100% of bootstraps: 70; never selected: 0
+- Best linear (CV): lasso; best nonlinear (CV): random_forest
+- Val RMSE by true-Tc bin lasso 0-10 K: 14.99 (n=1546, mean residual -4.32)
+- Val RMSE by true-Tc bin lasso 10-30 K: 18.57 (n=968, mean residual -7.15)
+- Val RMSE by true-Tc bin lasso 30-77 K: 17.59 (n=966, mean residual -3.46)
+- Val RMSE by true-Tc bin lasso >77 K: 23.07 (n=815, mean residual 20.13)
+- Val RMSE by true-Tc bin random_forest 0-10 K: 4.93 (n=1546, mean residual -1.74)
+- Val RMSE by true-Tc bin random_forest 10-30 K: 9.73 (n=968, mean residual -2.26)
+- Val RMSE by true-Tc bin random_forest 30-77 K: 12.92 (n=966, mean residual 0.16)
+- Val RMSE by true-Tc bin random_forest >77 K: 13.20 (n=815, mean residual 7.69)
+- Top-20 Val residuals (random_forest): cuprate-like 16, Fe 4, MgB 0, H 0, Train same-element-set median differs > 20 K: 11
+- log1p-target lasso (metrics in K): CV RMSE 18.210, Val MAE 12.700, RMSE 18.625, R2 0.707
+- Final test evaluation already done earlier (not re-run); stored results:
+- TEST dummy: MAE 29.444 K, RMSE 34.143 K, R2 -0.000
+- TEST ols: MAE 13.427 K, RMSE 17.877 K, R2 0.726
+- TEST hist_gradient_boosting: MAE 6.481 K, RMSE 10.821 K, R2 0.900
+- TEST ridge: MAE 13.428 K, RMSE 17.878 K, R2 0.726
+- TEST lasso: MAE 13.427 K, RMSE 17.880 K, R2 0.726
+- TEST decision_tree: MAE 7.004 K, RMSE 12.841 K, R2 0.859
+- TEST random_forest (selected): MAE 5.256 K, RMSE 9.949 K, R2 0.915
+- TODO(student): interpret
+
+## Q4
+- decision_tree: grid 972 configs; best {'model__ccp_alpha': 0.001, 'model__criterion': 'entropy', 'model__max_depth': 10, 'model__min_samples_leaf': 100}; CV Macro-F1 0.685 ± 0.026, train Macro-F1 0.694
+- random_forest: grid 48 configs; best {'model__max_depth': 8, 'model__max_features': 0.5, 'model__n_estimators': 600}; CV Macro-F1 0.696 ± 0.024, train Macro-F1 0.797
+- adaboost: grid 50 configs; best {'model__estimator__max_depth': 2, 'model__learning_rate': 1.0, 'model__n_estimators': 50}; CV Macro-F1 0.682 ± 0.021, train Macro-F1 0.708
+- gradient_boosting: grid 96 configs; best {'model__learning_rate': 0.01, 'model__max_depth': 4, 'model__n_estimators': 800, 'model__subsample': 0.8}; CV Macro-F1 0.697 ± 0.026, train Macro-F1 0.774
+- DT best: {'model__ccp_alpha': 0.001, 'model__criterion': 'entropy', 'model__max_depth': 10, 'model__min_samples_leaf': 100}; CV Macro-F1 0.685 ± 0.026
+- entropy vs log_loss: max |difference| in CV Macro-F1 over the whole grid = 0.00e+00 (identical)
+- Small tree (depth 3, criterion entropy): 8 leaves; paths saved to tree_paths
+- RF size curve (train/OOB/Val Macro-F1): 1: 0.682/0.492/0.605; 5: 0.766/0.649/0.672; 10: 0.778/0.687/0.693; 25: 0.784/0.705/0.691; 50: 0.782/0.712/0.692; 100: 0.783/0.717/0.704; 200: 0.781/0.716/0.699; 400: 0.782/0.718/0.703; 600: 0.782/0.718/0.701
+- RF max_features=1: mean tree correlation 0.096, mean single-tree Val Macro-F1 0.564, forest Val Macro-F1 0.666
+- RF max_features=sqrt: mean tree correlation 0.158, mean single-tree Val Macro-F1 0.592, forest Val Macro-F1 0.692
+- RF max_features=0.5: mean tree correlation 0.207, mean single-tree Val Macro-F1 0.604, forest Val Macro-F1 0.701
+- RF max_features=1.0 (bagging): mean tree correlation 0.234, mean single-tree Val Macro-F1 0.606, forest Val Macro-F1 0.692
+- adaboost lr=0.01: best Val iteration 775 (Val Macro-F1 0.683, train 0.675)
+- adaboost lr=0.05: best Val iteration 757 (Val Macro-F1 0.700, train 0.691)
+- adaboost lr=0.1: best Val iteration 547 (Val Macro-F1 0.700, train 0.696)
+- adaboost lr=0.5: best Val iteration 103 (Val Macro-F1 0.700, train 0.696)
+- adaboost lr=1.0: best Val iteration 202 (Val Macro-F1 0.702, train 0.734)
+- gradient_boosting lr=0.01: best Val iteration 623 (Val Macro-F1 0.711, train 0.748)
+- gradient_boosting lr=0.05: best Val iteration 277 (Val Macro-F1 0.712, train 0.793)
+- gradient_boosting lr=0.1: best Val iteration 199 (Val Macro-F1 0.713, train 0.808)
+- gradient_boosting lr=0.2: best Val iteration 14 (Val Macro-F1 0.714, train 0.719)
+- Timing: fit = median of 3 runs on full Train, inference = median of 5 predict_proba runs on Val; n_jobs=1; hardware-dependent (see environment.txt)
+- decision_tree: CV Macro-F1 0.685 ± 0.026, Val Macro-F1 0.689, Val acc 0.706, Val ROC-AUC 0.735, fit 0.195 s, inference 13.26 ms/1k rows
+- random_forest: CV Macro-F1 0.696 ± 0.024, Val Macro-F1 0.701, Val acc 0.722, Val ROC-AUC 0.772, fit 4.291 s, inference 49.02 ms/1k rows
+- adaboost: CV Macro-F1 0.682 ± 0.021, Val Macro-F1 0.688, Val acc 0.707, Val ROC-AUC 0.738, fit 0.449 s, inference 16.77 ms/1k rows
+- gradient_boosting: CV Macro-F1 0.697 ± 0.026, Val Macro-F1 0.710, Val acc 0.729, Val ROC-AUC 0.772, fit 6.312 s, inference 26.33 ms/1k rows
+- logistic_regression: CV Macro-F1 0.665 ± 0.020, Val Macro-F1 0.674, Val acc 0.692, Val ROC-AUC 0.727, fit 0.239 s, inference 14.64 ms/1k rows
+- decision_tree: Spearman rho(MDI, permutation) = 0.706; top-5 MDI ['coupon', 'CoffeeHouse', 'Bar', 'expiration', 'toCoupon_GEQ25min']; top-5 permutation ['coupon', 'CoffeeHouse', 'Bar', 'expiration', 'toCoupon_GEQ25min']
+- random_forest: Spearman rho(MDI, permutation) = 0.377; top-5 MDI ['coupon', 'CoffeeHouse', 'Bar', 'expiration', 'occupation']; top-5 permutation ['coupon', 'CoffeeHouse', 'expiration', 'Bar', 'time']
+- gradient_boosting: Spearman rho(MDI, permutation) = 0.484; top-5 MDI ['coupon', 'CoffeeHouse', 'Bar', 'expiration', 'time']; top-5 permutation ['coupon', 'CoffeeHouse', 'Bar', 'expiration', 'destination']
+- ADD-ON: random columns random_high_cardinality: MDI 0.0632 (rank 4/24), permutation -0.0038 (rank 23/24)
+- ADD-ON: random columns random_binary: MDI 0.0061 (rank 24/24), permutation -0.0013 (rank 17/24)
+- ADD-ON: random columns coupon: MDI 0.2366 (rank 1/24), permutation 0.1360 (rank 1/24)
+- ADD-ON: duplicated coupon coupon_copy: MDI 0.1245 (rank 2/23), permutation 0.0470 (rank 3/23)
+- ADD-ON: duplicated coupon coupon: MDI 0.1295 (rank 1/23), permutation 0.0602 (rank 1/23)
+- TODO(student): interpret (3 decision paths from tree_paths, bagging vs boosting, misleading importance)
+
+## Q5
+- Candidates (frozen from Q2/Q4): ['logistic_regression', 'naive_bayes', 'knn', 'decision_tree', 'random_forest', 'adaboost', 'gradient_boosting']
+- Repeated CV: 3 x 5-fold StratifiedGroupKFold (seeds 42, 43, 44), identical folds for all models (repetition 1 = tuning folds, asserted)
+- CV gradient_boosting: Macro-F1 0.694 ± 0.020 [min 0.657, max 0.726], accuracy 0.706 ± 0.020, ROC-AUC 0.758 ± 0.021
+- CV random_forest: Macro-F1 0.693 ± 0.021 [min 0.666, max 0.730], accuracy 0.707 ± 0.021, ROC-AUC 0.762 ± 0.023
+- CV adaboost: Macro-F1 0.678 ± 0.019 [min 0.650, max 0.704], accuracy 0.688 ± 0.018, ROC-AUC 0.739 ± 0.024
+- CV decision_tree: Macro-F1 0.675 ± 0.021 [min 0.645, max 0.717], accuracy 0.688 ± 0.019, ROC-AUC 0.731 ± 0.021
+- CV logistic_regression: Macro-F1 0.661 ± 0.016 [min 0.638, max 0.694], accuracy 0.672 ± 0.017, ROC-AUC 0.720 ± 0.020
+- CV knn: Macro-F1 0.660 ± 0.012 [min 0.649, max 0.686], accuracy 0.674 ± 0.011, ROC-AUC 0.725 ± 0.015
+- CV naive_bayes: Macro-F1 0.647 ± 0.019 [min 0.619, max 0.691], accuracy 0.658 ± 0.019, ROC-AUC 0.692 ± 0.027
+- Robustness: severities [0.0, 0.1, 0.2, 0.3, 0.5], 5 masks each, identical corrupted copies of Val for all models, models trained on clean Train
+- category_corruption adaboost: clean 0.688, p=0.3 0.590, p=0.5 0.539, normalized AUC 0.884, relative drop at 0.3 14.1%
+- category_corruption decision_tree: clean 0.689, p=0.3 0.582, p=0.5 0.523, normalized AUC 0.873, relative drop at 0.3 15.5%
+- category_corruption gradient_boosting: clean 0.710, p=0.3 0.604, p=0.5 0.544, normalized AUC 0.878, relative drop at 0.3 15.0%
+- category_corruption knn: clean 0.665, p=0.3 0.584, p=0.5 0.527, normalized AUC 0.898, relative drop at 0.3 12.2%
+- category_corruption logistic_regression: clean 0.674, p=0.3 0.585, p=0.5 0.541, normalized AUC 0.894, relative drop at 0.3 13.3%
+- category_corruption naive_bayes: clean 0.635, p=0.3 0.592, p=0.5 0.547, normalized AUC 0.944, relative drop at 0.3 6.8%
+- category_corruption random_forest: clean 0.701, p=0.3 0.598, p=0.5 0.538, normalized AUC 0.880, relative drop at 0.3 14.7%
+- missing_features adaboost: clean 0.688, p=0.3 0.610, p=0.5 0.583, normalized AUC 0.909, relative drop at 0.3 11.3%
+- missing_features decision_tree: clean 0.689, p=0.3 0.615, p=0.5 0.559, normalized AUC 0.909, relative drop at 0.3 10.7%
+- missing_features gradient_boosting: clean 0.710, p=0.3 0.616, p=0.5 0.555, normalized AUC 0.890, relative drop at 0.3 13.1%
+- missing_features knn: clean 0.665, p=0.3 0.617, p=0.5 0.570, normalized AUC 0.938, relative drop at 0.3 7.1%
+- missing_features logistic_regression: clean 0.674, p=0.3 0.631, p=0.5 0.613, normalized AUC 0.949, relative drop at 0.3 6.5%
+- missing_features naive_bayes: clean 0.635, p=0.3 0.579, p=0.5 0.518, normalized AUC 0.928, relative drop at 0.3 8.9%
+- missing_features random_forest: clean 0.701, p=0.3 0.627, p=0.5 0.561, normalized AUC 0.909, relative drop at 0.3 10.5%
+- Bootstrap pairs (rule: top-2 by mean repeated-CV Macro-F1; plus best ensemble vs best linear/probabilistic if different): [('gradient_boosting', 'random_forest'), ('gradient_boosting', 'logistic_regression')]
+- Δ(gradient_boosting - random_forest) validation, unit=row (n=2396, B=10000): 0.0088 [-0.0028, 0.0204], P(Δ>0)=0.929
+- Δ(gradient_boosting - random_forest) validation, unit=respondent (cluster) (n=110, B=10000): 0.0088 [-0.0042, 0.0211], P(Δ>0)=0.911
+- Δ(gradient_boosting - random_forest) out-of-fold (Train, rep 1), unit=row (n=7623, B=10000): 0.0006 [-0.0060, 0.0072], P(Δ>0)=0.567
+- Δ(gradient_boosting - random_forest) out-of-fold (Train, rep 1), unit=respondent (cluster) (n=343, B=10000): 0.0006 [-0.0072, 0.0086], P(Δ>0)=0.562
+- Δ(gradient_boosting - logistic_regression) validation, unit=row (n=2396, B=10000): 0.0352 [0.0180, 0.0520], P(Δ>0)=1.000
+- Δ(gradient_boosting - logistic_regression) validation, unit=respondent (cluster) (n=110, B=10000): 0.0352 [0.0142, 0.0566], P(Δ>0)=1.000
+- Δ(gradient_boosting - logistic_regression) out-of-fold (Train, rep 1), unit=row (n=7623, B=10000): 0.0313 [0.0218, 0.0408], P(Δ>0)=1.000
+- Δ(gradient_boosting - logistic_regression) out-of-fold (Train, rep 1), unit=respondent (cluster) (n=343, B=10000): 0.0313 [0.0191, 0.0433], P(Δ>0)=1.000
+- MCDA weights (PLACEHOLDER, student to justify): {'predictive': 0.4, 'robustness': 0.2, 'interpretability': 0.15, 'training_cost': 0.05, 'inference_cost': 0.1, 'simplicity': 0.1}; rubric interpretability {'logistic_regression': 5, 'decision_tree': 5, 'naive_bayes': 4, 'knn': 2, 'random_forest': 2, 'adaboost': 2, 'gradient_boosting': 2}; simplicity {'logistic_regression': 5, 'naive_bayes': 5, 'decision_tree': 5, 'knn': 4, 'random_forest': 3, 'adaboost': 3, 'gradient_boosting': 2}
+- MCDA base-weight ranking: 1. logistic_regression (0.716), 2. decision_tree (0.703), 3. random_forest (0.551), 4. adaboost (0.502), 5. gradient_boosting (0.490), 6. naive_bayes (0.473), 7. knn (0.395)
+- One-at-a-time sensitivity: winner changes in 5 of 30 settings (['decision_tree', 'logistic_regression'])
+- Dirichlet first-place frequency (centred / uniform): logistic_regression 0.520/0.673, naive_bayes 0.000/0.000, knn 0.000/0.000, decision_tree 0.408/0.312, random_forest 0.057/0.008, adaboost 0.000/0.000, gradient_boosting 0.015/0.006
+- Rank-based normalization winner: logistic_regression (same as min-max winner logistic_regression)
+- Frozen before test: frozen_configs.json; selected (MCDA base weights): logistic_regression; test rows 2591, groups 114
+- TEST logistic_regression (selected): Macro-F1 0.641 [0.612, 0.669], accuracy 0.655, balanced acc 0.640, ROC-AUC 0.697, PR-AUC(1) 0.716, Brier 0.219
+- TEST naive_bayes: Macro-F1 0.629 [0.603, 0.655], accuracy 0.641, balanced acc 0.629, ROC-AUC 0.677, PR-AUC(1) 0.699, Brier 0.235
+- TEST knn: Macro-F1 0.650 [0.625, 0.674], accuracy 0.665, balanced acc 0.650, ROC-AUC 0.724, PR-AUC(1) 0.755, Brier 0.210
+- TEST decision_tree: Macro-F1 0.668 [0.638, 0.696], accuracy 0.680, balanced acc 0.667, ROC-AUC 0.737, PR-AUC(1) 0.748, Brier 0.205
+- TEST random_forest: Macro-F1 0.682 [0.651, 0.713], accuracy 0.697, balanced acc 0.681, ROC-AUC 0.760, PR-AUC(1) 0.789, Brier 0.197
+- TEST adaboost: Macro-F1 0.657 [0.630, 0.682], accuracy 0.669, balanced acc 0.656, ROC-AUC 0.722, PR-AUC(1) 0.749, Brier 0.220
+- TEST gradient_boosting: Macro-F1 0.684 [0.652, 0.715], accuracy 0.698, balanced acc 0.683, ROC-AUC 0.759, PR-AUC(1) 0.780, Brier 0.197
+- Val vs Test Macro-F1 logistic_regression: 0.674 -> 0.641
+- Val vs Test Macro-F1 naive_bayes: 0.635 -> 0.629
+- Val vs Test Macro-F1 knn: 0.665 -> 0.650
+- Val vs Test Macro-F1 decision_tree: 0.689 -> 0.668
+- Val vs Test Macro-F1 random_forest: 0.701 -> 0.682
+- Val vs Test Macro-F1 adaboost: 0.688 -> 0.657
+- Val vs Test Macro-F1 gradient_boosting: 0.710 -> 0.684
+- TODO(student): interpret
+

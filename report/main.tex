@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{placeins}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\extrafloats{150}
+
+% Compact float placement: allow more and larger floats per text page, smaller gaps around them.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\newcommand{\results}{../results}
+\newcommand{\tab}[2]{\input{\results/#1/tables/#2.tex}}
+\newcommand{\fig}[4][0.72]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\textwidth]{\results/#2/figures/#3.pdf}\caption{#4}\label{fig:#2_#3}\end{figure}}
+\newcommand{\student}[1]{\par\medskip\noindent\fcolorbox{red}{red!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{STUDENT -- write this yourself (interpretation):} #1}}\par\medskip}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+\title{CENG 463 Machine Learning -- Take-Home Midterm Report}
+\author{STUDENT NAME \quad (Student ID 300201052)\\[2pt] \small Instructor: Prof.\ Dr.\ Aytu\u{g} Onan \quad Code repository: \url{TODO-REPOSITORY-LINK}}
+\date{\today}
+\maketitle
+
+\begin{abstract}
+This project presents a machine learning workflow with five parts: data audit and leakage control, classification, regression, trees and ensembles, and robustness, uncertainty and model selection. Two datasets were used: In-Vehicle Coupon Recommendation and Superconductivity. To prevent leakage, the coupon data was split by participant ID and the superconductivity data by material formula. The test set was used only once, after all settings and selection rules were frozen. In classification, logistic regression, chosen by multi-criteria decision analysis (MCDA), reached a test Macro-F1 of 0.641, ROC-AUC of 0.697 and accuracy of 0.655. In regression, random forest, chosen by the lowest CV RMSE, reached a test MAE of 5.256 K, RMSE of 9.949 K and $R^2$ of 0.915. Group-based validation and rules frozen before testing helped avoid optimistic results caused by leakage, and allowed a fair comparison of predictive power, robustness and interpretability.\par\medskip
+\noindent\textbf{Keywords:} leakage control, group-aware validation, classification, regression, ensembles, model selection
+\end{abstract}
+
+%======================================================================
+\section{Introduction, Research Questions and Datasets}
+\label{sec:introduction}
+
+This study follows the full machine-learning workflow of the exam: data preparation and leakage control (Q1), classification (Q2), numerical regression (Q3), decision trees and ensembles (Q4), and robustness, statistical comparison and model selection (Q5). Questions 1, 2, 4 and 5 use one classification dataset with one fixed split; Question 3 uses a separate regression dataset.
+
+\paragraph{Research questions.}
+\begin{itemize}
+\item RQ1: How large are the effects of sampling design and of specific leakage mechanisms on estimated performance? (Q1)
+\item RQ2: How do Logistic Regression, Naive Bayes and $k$-NN compare, and how do class imbalance and decision thresholds affect them? (Q2)
+\item RQ3: How do model complexity and regularization affect the prediction of a continuous target? (Q3)
+\item RQ4: How do a single tree, bagging and boosting compare in accuracy, cost and interpretability? (Q4)
+\item RQ5: Which model should be selected when robustness, uncertainty, interpretability and cost are considered together? (Q5)
+\end{itemize}
+
+\paragraph{Classification dataset.}
+In-Vehicle Coupon Recommendation (UCI id 603)~\cite{wang2017,coupon_uci}: survey responses on whether a driver would accept a coupon in a described driving scenario. The raw file has 12,684 rows, 25 features and the binary target $Y$ (1 = accept). Features are nominal (8: destination, passenger, weather, coupon, gender, marital status, occupation, car), ordinal (10: time, expiration, age, education, income and five visit-frequency variables) and numeric/binary (7). Class distribution: 5,474 rejections (43.16\%) and 7,210 acceptances (56.84\%) (Table~\ref{tab:q1_class_distribution}).
+
+\paragraph{Regression dataset.}
+Superconductivity Data (UCI id 464)~\cite{hamidieh2018,supercon_uci}: 21,263 superconductors with 81 numeric features derived from their chemical composition and the critical temperature $T_c$ in Kelvin as target. The material formula (15,542 unique formulas) is used only as a group identifier, never as a feature.
+
+The coupon dataset (12,684 rows, 25 features, binary target: coupon accepted or not) has nominal, ordinal and numeric/binary columns, so it suits testing different encoding and preprocessing choices. The \texttt{car} column is 99.15\% missing (12,576 rows), the visit-frequency columns are 0.84\%--1.71\% missing, and the classes are about 57\%/43\% (Table~\ref{tab:q1_class_distribution}). This makes it useful for testing robustness to missing values and for studying class imbalance with Macro-F1. A key challenge is that the data has 567 pseudo-participants (IDs rebuilt from the personal columns), each with 6 to 94 rows (median 22). Rows from the same person are not independent. Without a grouped split, a model can ``recognize'' a person during evaluation because it already saw them in training, which inflates the scores.
+
+The superconductivity dataset (21,263 rows, 81 numeric features) suits complexity curves, regularization and the study of highly correlated features, with the continuous target $T_c$ in Kelvin (Fig.~\ref{fig:q3_correlation_heatmap_clustered}, Table~\ref{tab:q3_vif_top10}). Using its 15,542 unique material formulas as groups keeps rows of the same material from appearing in both the training and evaluation sets, so the generalization and leakage analysis in Q3 is meaningful.
+
+\tab{q1}{class_distribution}
+
+%======================================================================
+\section{Data Audit, Preprocessing and Leakage Controls}
+\label{sec:audit}
+
+\subsection{Coupon data audit (Q1a)}
+The audit table (Appendix, Table~\ref{tab:q1_audit_table}) reports type, missingness and automatic flags per column. Missing values occur in \code{car} (12,576 rows, 99.15\%) and in the five visit-frequency variables (0.84--1.71\%). \code{toCoupon_GEQ5min} is constant, \code{direction_opp} equals $1-$\code{direction_same} exactly, and \code{occupation} has more than 20 categories. The raw file has 74 exact duplicate rows; 23 feature vectors (46 rows, in 12 respondent groups) occur with both labels. The raw column \code{passanger} was renamed to \code{passenger}.
+
+Rows from the same survey respondent share all personal columns. A pseudo-respondent identifier was built by hashing the personal columns (missing values treated as a category). It yields 567 groups of 6--94 rows (median 22); the largest group holds 0.75\% of the rows and 546 groups contain both classes (Fig.~\ref{fig:q1_group_size_histogram}). Because there are more than 100 groups and no group exceeds 5\% of the rows, the main protocol is group-aware.
+
+Audit decisions were computed on Train and confirmed on Validation: \code{car}, \code{toCoupon_GEQ5min} and \code{direction_opp} were dropped; exact duplicates were removed before splitting (12,610 rows remain); conflicting duplicates were kept and reported.
+
+\fig[0.6]{q1}{group_size_histogram}{Number of rows per pseudo-respondent.}
+\fig[0.95]{q1}{acceptance_rates}{Acceptance rate per coupon type, destination and expiration on Train (dashed line: overall Train rate).}
+\fig[0.7]{q1}{cramers_v}{Cram\'er's V between categorical features on Train (the constant column \code{toCoupon_GEQ5min} has no defined value).}
+
+In the audit table (Table~\ref{tab:q1_audit_table}), \texttt{car} is 99.149\% missing, so it carries almost no information. \texttt{toCoupon\_GEQ5min} is constant, so it cannot separate the classes. \texttt{direction\_opp} is exactly \texttt{1 - direction\_same}, so it only adds a redundant column and makes coefficients unstable. \texttt{occupation} has 25 categories, which increases the number of features and risks overfitting on rare categories. I removed 74 exact duplicates before splitting: if the same row were in both training and validation/test, the model could memorize it and get an inflated score. I kept 46 conflicting duplicates (23 pairs in 12 participant groups). They have identical features but different labels, which shows real label noise: the same situation can lead to different decisions. The Cramér's V matrix (Fig.~\ref{fig:q1_cramers_v}) shows strong associations, for example between \texttt{destination} and \texttt{time}. These can make linear models split weight between features, count the same information twice in k-NN distances, and break the independence assumption of Naive Bayes.
+
+\subsection{Partitions and sampling (Q1b)}
+The main split uses \code{StratifiedGroupKFold} (seed 42): one of five folds forms Test, and one of four folds of the remainder forms Validation (Table~\ref{tab:q1_partition_sizes}). No respondent appears in more than one partition (asserted in code). Hyperparameters are tuned with 5-fold \code{StratifiedGroupKFold} on Train only; the fold assignment is saved and reused by every model. Validation is reserved for model comparison, error analysis, robustness, permutation importance and bootstrap analysis.
+
+Four sampling methods were compared over 200 seeds (Tables~\ref{tab:q1_sampling_deviation_splits} and~\ref{tab:q1_sampling_deviation_cv_folds}, Fig.~\ref{fig:q1_sampling_deviation}), and random versus stratified sampling on subsamples of 200 to 5,000 rows (Table~\ref{tab:q1_small_sample_stress}, Fig.~\ref{fig:q1_small_sample_stress}).
+
+\tab{q1}{partition_sizes}
+\fig[0.95]{q1}{sampling_deviation}{Absolute class-1 share deviation of partitions (left) and CV folds (right) over 200 seeds.}
+\fig[0.65]{q1}{small_sample_stress}{Worst-partition class-1 share deviation versus sample size for random and stratified splitting.}
+
+Over 200 random seeds (Tables~\ref{tab:q1_sampling_deviation_splits} and~\ref{tab:q1_sampling_deviation_cv_folds}, Fig.~\ref{fig:q1_sampling_deviation}), stratified sampling gives the smallest class-proportion deviation (splits: mean 0.007--0.020 pp, max 0.011--0.024 pp; CV folds: mean 0.019 pp, max 0.024 pp). Random sampling gives a mean of 0.272--0.710 pp (max 0.954--2.839 pp). The two group-based methods deviate more: \texttt{group\_random} has a mean of 0.563--1.403 pp (max 2.101--4.983 pp; CV mean 1.334 pp), and \texttt{group\_stratified} has a mean of 0.547--1.436 pp (max 2.401--5.974 pp; CV mean 1.354 pp). Stratification works less well under group constraints because whole groups must stay together, so class proportions cannot be matched exactly. The two group methods are similar because keeping groups intact is the main constraint, and 546 of the 567 groups contain both classes. In small samples (Table~\ref{tab:q1_small_sample_stress}, Fig.~\ref{fig:q1_small_sample_stress}), random sampling can distort the class balance a lot: at $n=200$ the mean deviation is 7.430 pp and the max is 17.500 pp. Stratification can also fail. It ignores groups, so the same person can end up in both sets, and it cannot spread a very rare class evenly when that class has fewer samples than folds. For these reasons, I used group + stratified splitting (\texttt{StratifiedGroupKFold}) as the main protocol. It prevents participant leakage and keeps the class balance as close as possible.
+
+\subsection{Leakage-safe preprocessing (Q1c)}
+All imputers, encoders, scalers, feature selectors and resamplers are steps of scikit-learn or imbalanced-learn pipelines and are fitted only on the training data or training fold. Every preprocessor accepts missing values in any column, which the robustness study requires. Unknown categories are ignored by one-hot encoding, mapped to $-1$ by ordinal encoding for trees, and mapped to a reserved code for Categorical Naive Bayes; a unit test predicts on rows with unseen categories and missing values in every column. Table~\ref{tab:q1_preprocessing_by_family} summarizes the representation per model family.
+
+\tab{q1}{preprocessing_by_family}
+
+Logistic Regression needs \texttt{StandardScaler} with one-hot or ordinal encoding, because the L2 penalty shrinks all coefficients in the same way and so depends on feature scale. Naive Bayes needs no scaling: the Categorical variant uses category counts with Laplace smoothing, and the Bernoulli variant uses binary present/absent indicators. k-NN needs \texttt{StandardScaler} and a suitable encoding, because otherwise features with large ranges dominate the distance. Trees and ensembles need no scaling, because each split uses a threshold on one feature, which does not change under monotonic scaling. Ordinal encoding is enough for them: it keeps the order of ordinal columns, trees can handle the arbitrary order of nominal codes with several splits, and missing or unknown entries can be represented by -1. All transformers are fit only on the training data (or training fold) to prevent leakage. Since every column has rules for missing and unknown values, the pipelines also work in the Q5 stress tests (missing answers and category corruption).
+
+\subsection{Controlled leakage demonstration (Q1d)}
+Four demonstrations compare a valid pipeline with a deliberately INVALID procedure (Table~\ref{tab:q1_leakage_demo}, Fig.~\ref{fig:q1_leakage_demo}). A: a respondent acceptance-rate feature computed on all Train rows versus target encoding of the respondent id inside the pipeline. B: \code{SelectKBest} ($k=20$) fitted on all rows versus inside the pipeline, with 1,000 added Gaussian noise columns, also on noise only. C: encoder and scaler fitted on all rows versus inside the pipeline. D: row-level versus group-aware folds. Each demonstration uses 5 fold reshuffles of 5 folds. The INVALID procedures were used only for this demonstration.
+
+\tab{q1}{leakage_demo}
+\fig[0.95]{q1}{leakage_demo}{CV Macro-F1 (mean $\pm$ std) of valid pipelines and INVALID procedures.}
+
+In Demo A, computing each participant's acceptance rate on all training rows (INVALID) instead of inside each training fold (valid) raises CV Macro-F1 from $0.659 \pm 0.017$ to $0.736 \pm 0.018$ (+0.077) and ROC-AUC from $0.719 \pm 0.022$ to $0.817 \pm 0.020$. The gain comes from the validation-fold labels, which are part of the person's acceptance rate. This information is not available for a new person in real use, so the gain is not trustworthy. In Demo B, the real+noise scores stay close when \texttt{SelectKBest} is applied to all rows (0.663 vs. 0.658), but in the noise-only case ROC-AUC rises from 0.501 (chance level) to 0.567 and Macro-F1 from 0.466 to 0.497. Pure noise cannot predict anything, so this gain comes only from the selector having seen the evaluation labels. In Demo C, fitting the encoder and scaler on all rows changes almost nothing (LR CV Macro-F1 is $0.653 \pm 0.017$ in both cases; k-NN is $0.626 \pm 0.014$ vs. $0.625 \pm 0.014$). It is still a wrong procedure, even when its effect is not visible. In Demo D, row-based folds put rows of the same person in both training and evaluation folds, which inflates the scores (LR +0.028, k-NN +0.031, RF +0.054). The effect is largest for RF because it can memorize more.
+
+\subsection{Protocol and failure modes (Q1e)}
+Figure~\ref{fig:protocol} shows the experimental protocol and Table~\ref{tab:q1_failure_mode_evidence} the quantitative evidence for four failure modes.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\textwidth}\input{\results/q1/figures/protocol_diagram.tex}\end{adjustbox}
+\caption{Experimental protocol for the classification task.}\label{fig:protocol}
+\end{figure}
+\tab{q1}{failure_mode_evidence}
+
+Even when the code runs without errors, three failure modes can make the results invalid. The first is group leakage, where rows of the same person or material end up in different folds. In the coupon dataset, row-based CV gives a higher Macro-F1 than group-based CV, by 0.028 for LR, 0.031 for k-NN and 0.054 for RF (Table~\ref{tab:q1_failure_mode_evidence}). In the superconductivity dataset, the RF RMSE drops from 10.399 K to 9.756 K with row-based CV (Table~\ref{tab:q3_q3_group_leakage}). To prevent this, I used group-based splits everywhere. The second is duplicate contamination. With stratified splitting and no duplicate removal, 26 validation rows and 25 test rows have an exact copy in the training set; with group-stratified splitting this number is zero (Table~\ref{tab:q1_failure_mode_evidence}). Because such copies inflate scores, I removed 74 exact duplicates before splitting. The third is selecting on evaluation data. Choosing the best LR configuration by validation score gives an optimism of +0.014, while choosing by training-set CV gives $-0.001$, which is about zero. So I tuned all hyperparameters with training-set CV and kept the validation set separate.
+
+\FloatBarrier
+%======================================================================
+\section{Methods and Experimental Design}
+\label{sec:methods}
+
+\subsection{Classifiers (Q2)}
+A majority-class dummy (and a stratified dummy as an extra reference), Logistic Regression (L2, lbfgs), Naive Bayes (Categorical and Bernoulli variants) and $k$-NN were tuned. Logistic Regression and $k$-NN were tuned over two representations: one-hot encoding of all categorical columns, and ordinal columns as standardized ranks with one-hot nominal columns. Categorical NB treats every column as categorical; Bernoulli NB uses a one-hot encoding of every column. Gaussian NB was not used because the features are categorical or ordinal. Class imbalance was studied with class weights and training-only random over/under-sampling, and with an induced imbalance in which class 0 is subsampled in Train to 30, 20, 10 and 5\%. A decision threshold maximizing out-of-fold Macro-F1 on Train was applied once to Validation. Error analysis used the Q2 model with the best CV Macro-F1 (Logistic Regression) on Validation only.
+
+\subsection{Regression (Q3)}
+Dummy (mean), OLS, Ridge and Lasso (standardized inside pipelines), a decision tree, a random forest (300 trees) and, as an optional extra, an untuned histogram gradient boosting model were fitted. Partitions are grouped by material formula (\code{GroupShuffleSplit}: Test 20\%, Validation 20\%, Train 60\%) and tuning uses \code{GroupKFold(5)} on Train. Complexity curves vary tree depth (1--25), polynomial degree (1--4, top-10 Train-correlated features, Ridge $\alpha=10^{-3}$) and the number of features (OLS); learning curves use 10--100\% of the training rows. Coefficient stability was estimated with 30 group-bootstrap resamples of Train.
+
+\subsection{Trees and ensembles (Q4)}
+A decision tree, random forest, AdaBoost (tree base learners of depth 1 or 2) and gradient boosting were tuned with the same folds and selection metric; the Q2 finalized candidate (Logistic Regression) is the non-tree reference. Further analyses: Gini versus entropy/log loss, a depth-3 tree, random-forest curves over the number of trees, depth and features per split, the correlation between individual trees, staged boosting curves, timing, and impurity versus permutation importance (Validation, 20 repeats), plus an add-on experiment with random and duplicated columns.
+
+\subsection{Robustness, uncertainty and selection (Q5)}
+Seven frozen candidates (Logistic Regression, Naive Bayes, $k$-NN, decision tree, random forest, AdaBoost, gradient boosting) were compared with repeated group-aware CV (3 $\times$ 5 folds, seeds 42--44). Robustness was measured on Validation with models trained on clean Train: each cell was set to missing (main scenario) or replaced by a different category drawn from its Train distribution (secondary scenario) with probability $p\in\{0, 0.1, 0.2, 0.3, 0.5\}$, using 5 fixed masks per level shared by all models. Paired bootstrap intervals ($B=10{,}000$) of Macro-F1 differences were computed on Validation and out-of-fold predictions with rows and respondents as sampling units. A weighted-sum multi-criteria analysis (MCDA) combines predictive performance, robustness, interpretability, training cost, inference cost and simplicity, followed by a sensitivity analysis. All candidates were then frozen, refit on Train + Validation and evaluated once on Test.
+
+\paragraph{Design choices:}
+I used Macro-F1 as the selection metric because both classes matter here: missing a rejection is as important as missing an acceptance. The classes are about 57/43, so accuracy can look good even when the minority class is mostly wrong. Q2d shows this: at a 5\% class-0 share, unweighted LR has dummy-level accuracy but a class-0 recall of 0. Macro-F1 gives both classes the same weight, so it shows this problem.
+
+I used group-aware splitting because rows from the same participant (or the same material in Q3) are not independent. If one person is in both training and evaluation, the model partly recognizes them, and the score goes up. Q1 shows this clearly: row-based CV was higher by 0.028--0.054 Macro-F1, and in Q3 the RF RMSE dropped from 10.399 K to 9.756 K. A group split is closer to the real use case, where the model sees new people or new materials.
+
+The representation for each model depends on how the model uses the features. LR and $k$-NN need scaling, because the L2 penalty and the distance both depend on feature scale. For them, I also tried ordinal columns as ranks, since this keeps their order with fewer columns. Categorical NB works directly with category counts, so no scaling is needed. Trees only use thresholds, so plain ordinal codes are enough, and $-1$ can stand for missing or unknown values.
+
+%======================================================================
+\section{Validation Scheme, Tuning Grids, Seeds and Computing Environment}
+\label{sec:validation}
+
+\begin{table}[htbp]
+\caption{Search spaces. Selection metric: Macro-F1 (classification, 5-fold group CV on Train) and RMSE (regression, 5-fold GroupKFold on Train).}
+\label{tab:grids}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lll}
+\toprule
+Model & Search space & Configs \\
+\midrule
+Logistic Regression & representation \{one-hot, ordinal ranks\} $\times$ $C\in\{10^{-3},\dots,10^{2}\}$ (6) $\times$ class weight \{none, balanced\} & 24 \\
+Naive Bayes & variant \{Categorical, Bernoulli\} $\times$ $\alpha\in\{0.01,0.1,0.5,1,2,5,10\}$ $\times$ fit prior \{yes, no\} & 28 \\
+$k$-NN & representation (2) $\times$ $k\in\{3,5,11,21,31,51,75,101\}$ $\times$ weights \{uniform, distance\} $\times$ \{Euclidean, Manhattan\} & 64 \\
+Decision tree & criterion \{gini, entropy, log loss\} $\times$ depth \{2,3,4,5,7,10,15,20,none\} $\times$ min leaf \{1,5,10,20,50,100\} $\times$ ccp $\alpha$ (6) & 972 \\
+Random forest & trees \{100,300,600\} $\times$ depth \{none,8,15,25\} $\times$ max features \{sqrt, log2, 0.5, 1.0\} & 48 \\
+AdaBoost & base depth \{1,2\} $\times$ estimators \{50,\dots,800\} (5) $\times$ learning rate \{0.01,0.05,0.1,0.5,1\} & 50 \\
+Gradient boosting & estimators \{100,200,400,800\} $\times$ learning rate \{0.01,0.05,0.1,0.2\} $\times$ depth \{2,3,4\} $\times$ subsample \{1, 0.8\} & 96 \\
+\midrule
+Ridge / Lasso (Q3) & $\alpha$: 33 values in $[10^{-4},10^{4}]$ / 26 values in $[10^{-4},10]$ (log-spaced) & 33 / 26 \\
+Decision tree (Q3) & depth \{2,4,6,8,10,12,15,20,none\} $\times$ min leaf \{1,5,20\} & 27 \\
+Random forest (Q3) & max features \{0.33, 0.5, 1.0\} $\times$ min leaf \{1,3\}, 300 trees & 6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Seeds.} One global seed (42) is used for splits, folds, models, bootstrap resampling and corruption masks; independent random streams use \code{numpy.random.default_rng(42 + offset)} with documented offsets.
+
+\paragraph{Test-set protection.} Test rows can be loaded only after the frozen-configuration file of the task exists; every access is logged with the SHA-256 of that file, and a second final evaluation is refused unless explicitly forced. The log contains exactly one access per task (regression and classification).
+
+\paragraph{Environment.} AMD Ryzen 7 5800H (8 cores, 16 threads), 15.4 GiB RAM, Windows 11; no GPU was used. Python 3.10.9, scikit-learn 1.7.2, imbalanced-learn 0.14.2, NumPy 2.2.6, pandas 2.3.3, SciPy 1.15.3, matplotlib 3.10.9 (exact versions in \code{requirements-lock.txt}). Cold runtimes: Q1 6 min, Q2 5 min, Q3 15 min, Q4 15 min, Q5 3 min.
+
+\paragraph{Deviations.} The Lasso uses a precomputed Gram matrix (same objective and tolerance) because fits on the collinear features were otherwise very slow; the Q3 group-leakage demonstration uses a 100-tree forest; the histogram gradient boosting regressor is untuned. All deviations are listed in \code{results/CHANGES.md}.
+
+\FloatBarrier
+%======================================================================
+\section{Results and Interpretation}
+\label{sec:results}
+
+\subsection{Classification algorithms (Q2)}
+Table~\ref{tab:q2_cv_summary} gives the tuned configurations and CV scores, Figs.~\ref{fig:q2_lr_macro_f1_vs_C}--\ref{fig:q2_knn_macro_f1_vs_k} the effect of the main hyperparameters, and Tables~\ref{tab:q2_val_metrics}--\ref{tab:q2_val_class_errors} the Validation metrics.
+
+\tab{q2}{cv_summary}
+\fig[0.7]{q2}{lr_macro_f1_vs_C}{Logistic Regression: CV Macro-F1 versus $C$ per representation and class weighting ($\pm$ 1 std).}
+\fig[0.7]{q2}{nb_macro_f1_vs_alpha}{Naive Bayes: CV Macro-F1 versus smoothing $\alpha$ per variant and prior setting.}
+\fig[0.95]{q2}{knn_macro_f1_vs_k}{$k$-NN: CV Macro-F1 versus $k$ per weighting and distance, for both representations.}
+\tab{q2}{val_metrics}
+\tab{q2}{val_per_class}
+\tab{q2}{val_class_errors}
+\fig[0.6]{q2}{confusion_matrices_val}{Validation confusion matrices (counts and row-normalized shares).}
+\fig[0.55]{q2}{roc_curves_val}{Validation ROC curves.}
+\fig[0.55]{q2}{pr_curves_val}{Validation precision--recall curves for class 1 (dashed: prevalence).}
+\fig[0.65]{q2}{threshold_oof}{Out-of-fold Macro-F1 on Train versus decision threshold (dotted: maximum).}
+\tab{q2}{threshold_analysis}
+\fig[0.55]{q2}{calibration_val}{Validation reliability diagram (hollow markers: bins with fewer than 30 rows).}
+
+In the CV Macro-F1 ranking, LR ($0.665 \pm 0.020$) is first, followed by k-NN ($0.655 \pm 0.005$) and Categorical NB ($0.648 \pm 0.010$), while the dummy baselines ($0.361$ and $0.496$) stay far behind (Table~\ref{tab:q2_cv_summary}). The differences are small and the std bands overlap, so the models are quite close to each other. In the LR curve (Fig.~\ref{fig:q2_lr_macro_f1_vs_C}), a very small $C$ ($10^{-3}$) causes underfitting, and the best point is around $C=0.1$; the ordinal\_numeric representation is slightly better than one-hot. In Naive Bayes (Fig.~\ref{fig:q2_nb_macro_f1_vs_alpha}), the effect of $\alpha$ is limited, and Categorical NB is better than Bernoulli NB because it uses the categories directly instead of splitting them into 0/1 columns. In k-NN (Fig.~\ref{fig:q2_knn_macro_f1_vs_k}), a small $k$ gives high variance and a large $k$ gives underfitting; the best result is at $k=21$ with Manhattan distance. With distance weighting, the train score is artificially close to 1, because each training point is its own nearest neighbour at distance 0. The confusion matrices (Table~\ref{tab:q2_val_per_class}, Table~\ref{tab:q2_val_class_errors}, Fig.~\ref{fig:q2_confusion_matrices_val}) show more errors on class 0 (lower recall) than on class 1, while the dummy model predicts only the majority class and collapses in Macro-F1. ROC-AUC shows the overall ranking, while the two PR-AUC values (class 1 and class 0 as positive) show the precision--recall balance of each class separately (Fig.~\ref{fig:q2_roc_curves_val}, Fig.~\ref{fig:q2_pr_curves_val}, Table~\ref{tab:q2_val_metrics}). The thresholds chosen on OOF predictions ($0.530$ / $0.540$) barely change Val Macro-F1 compared with $0.500$, but they slightly increase class 0 recall (Table~\ref{tab:q2_threshold_analysis}, Fig.~\ref{fig:q2_threshold_oof}). In the calibration plot (Fig.~\ref{fig:q2_calibration_val}), LR and k-NN are more consistent; bins with few samples (hollow markers) should not be trusted. Since both classes matter in this problem, Macro-F1 is the most useful metric.
+
+\paragraph{Class imbalance (Q2d).}
+\tab{q2}{imbalance_intervention_resampling}
+\fig[0.95]{q2}{induced_imbalance}{Validation accuracy, Macro-F1 and class-0 recall versus the class-0 share in Train (dotted: majority-class dummy accuracy).}
+
+In the intervention table (Table~\ref{tab:q2_imbalance_intervention_resampling}), using class\_weight="balanced" or over/under-sampling in LR raises Val class 0 recall from $0.550$ to $0.645$--$0.652$, while Val accuracy drops slightly from $0.692$ to $0.679$--$0.682$. So there is a small trade-off between catching the minority class and overall accuracy. In the induced imbalance experiment (Fig.~\ref{fig:q2_induced_imbalance}, Table~\ref{tab:q2_imbalance_induced}), when the share of class 0 drops to 5\%, the unweighted LR reaches the dummy accuracy level ($0.584$), but its Macro-F1 ($0.369$) and class 0 recall ($0.000$) collapse. The weighted version keeps Macro-F1 ($\approx 0.658$--$0.676$) and class 0 recall ($\approx 0.594$--$0.648$). This shows that overall accuracy can easily hide serious errors on the minority class.
+
+\subsection{Regression (Q3)}
+\fig[0.9]{q3}{target_distribution}{Distribution of $T_c$ on Train on linear and $\log(1+T_c)$ scales (dashed: 77 K).}
+\fig[0.7]{q3}{correlation_heatmap_clustered}{Hierarchically clustered Pearson correlation matrix of the 81 features (Train).}
+\tab{q3}{vif_top10}
+\tab{q3}{q3_group_leakage}
+\tab{q3}{reg_val_metrics}
+\fig[0.9]{q3}{complexity_curves}{Train (CV folds), CV and Validation RMSE versus tree depth, polynomial degree and number of features, and the random-forest learning curve.}
+\fig[0.85]{q3}{learning_curves}{Learning curves of Ridge (best $\alpha$) and random forest (best parameters).}
+\fig[0.95]{q3}{ridge_lasso_cv_vs_alpha}{CV RMSE versus regularization strength with the best and one-standard-error $\alpha$.}
+\fig[1.0]{q3}{coefficient_paths}{Standardized coefficient paths of Ridge and Lasso (atomic-mass family highlighted) and number of non-zero Lasso coefficients.}
+\tab{q3}{coef_compare}
+\fig[0.65]{q3}{coef_stability_family}{Bootstrap standard deviation of the standardized atomic-mass coefficients (30 group bootstraps).}
+\fig[0.8]{q3}{residuals_random_forest}{Random forest on Validation: predicted versus actual, residuals versus prediction, residual histogram and RMSE per $T_c$ bin.}
+\fig[0.8]{q3}{residuals_lasso}{Lasso on Validation: the same residual diagnostics.}
+\tab{q3}{rmse_by_tc_bin}
+
+The 20 largest Validation residuals of the random forest are listed with formula-based tags in \code{results/q3/tables/largest_residuals_val.csv}.
+
+The target $T_c$ is right-skewed, and the $\log(1+T_c)$ transform makes its distribution more balanced (Fig.~\ref{fig:q3_target_distribution}). $77$ K is the boiling point of liquid nitrogen, so it is an important threshold in practice. High VIF values and the correlation map (Table~\ref{tab:q3_vif_top10}, Fig.~\ref{fig:q3_correlation_heatmap_clustered}) show strong multicollinearity between features. I did not remove outliers, because samples with high $T_c$ or unusual compositions are real physical materials. In row-based CV, rows of the same material formula are mixed across folds, so the RMSE is about $0.6$ K lower and looks optimistic (Table~\ref{tab:q3_q3_group_leakage}). In the complexity curves (Fig.~\ref{fig:q3_complexity_curves}), shallow trees underfit (high bias), and after a certain depth the train and CV/Val errors separate (high variance). At polynomial degree 4 the std band becomes wider. For OLS with more features, train and Val errors stay close. In the learning curve, the RF error decreases as data grows, and extra data helps most in the low-to-middle data range (Fig.~\ref{fig:q3_complexity_curves}, Fig.~\ref{fig:q3_learning_curves}). The best $\alpha$ values for Ridge and Lasso are small (Fig.~\ref{fig:q3_ridge_lasso_cv_vs_alpha}), which means only light regularization is needed. Ridge shrinks coefficients but does not set them to zero, while Lasso sets more coefficients to zero as $\alpha$ grows (Fig.~\ref{fig:q3_coefficient_paths}). For correlated features, especially the atomic-mass family, large coefficients with opposite signs can appear (Table~\ref{tab:q3_coef_compare}, Table~\ref{tab:q3_coef_compare_families}), and because the selected $\alpha$ values are small, the bootstrap std values of OLS, Ridge and Lasso are similar (Fig.~\ref{fig:q3_coef_stability_family}). In the MAE and RMSE values in Kelvin (Table~\ref{tab:q3_reg_val_metrics}), RMSE is much larger than MAE, which shows the effect of large errors, and all models reach a much higher $R^2$ than the dummy model. The residual spread grows as $T_c$ increases (heteroscedasticity), and Lasso systematically underestimates high-$T_c$ materials ($>77$ K), with a mean residual of $+20.130$ K (Fig.~\ref{fig:q3_residuals_random_forest}, Fig.~\ref{fig:q3_residuals_lasso}, Table~\ref{tab:q3_rmse_by_tc_bin}).
+
+\subsection{Trees, bagging and boosting (Q4)}
+\tab{q4}{q4_comparison}
+\fig[0.7]{q4}{dt_macro_f1_vs_depth}{Decision tree: CV and train Macro-F1 versus maximum depth per split criterion.}
+\fig[0.65]{q4}{dt_heatmap_gini}{Decision tree (Gini): CV Macro-F1 over maximum depth and minimum samples per leaf.}
+\fig[1.0]{q4}{small_tree_depth3}{Depth-3 decision tree (split thresholds are category codes; readable rules in Table~\ref{tab:q4_tree_paths}).}
+\fig[1.0]{q4}{rf_curves}{Random forest: Macro-F1 versus number of trees (train, OOB, Validation), maximum depth and maximum features.}
+\fig[0.65]{q4}{rf_tree_correlation}{Mean pairwise tree correlation and single-tree versus forest Macro-F1 per max\_features.}
+\fig[0.95]{q4}{boosting_staged_macro_f1}{Macro-F1 versus boosting iterations per learning rate (solid: Validation, dashed: train; star: best Validation iteration).}
+\fig[0.85]{q4}{importance_mdi_vs_permutation}{Impurity (MDI) versus permutation importance on Validation for the top-15 features.}
+\tab{q4}{misleading_importance_addon}
+
+Entropy and log loss produced identical CV results over the whole decision-tree grid (maximum absolute difference 0).
+
+Three example paths from the depth-3 tree (Table~\ref{tab:q4_tree_paths}):
+\begin{itemize}
+  \item \texttt{coupon} $\in$ \{Restaurant($<$20)\} AND \texttt{toCoupon\_GEQ25min} $\le 0.5$ AND \texttt{expiration} $\in$ \{1d\} $\rightarrow$ accept (784 train / 255 val samples, Val accuracy $0.831$). A cheap restaurant coupon that is close and valid for one day is strongly accepted.
+  \item \texttt{coupon} $\in$ \{Restaurant($<$20)\} AND \texttt{toCoupon\_GEQ25min} $> 0.5$ AND \texttt{passenger} $\in$ \{missing/unknown, Alone, Friend(s)\} $\rightarrow$ reject (170 train / 42 val samples, Val accuracy $0.667$). When the same coupon is far away and the driver is alone or with friends, it tends to be rejected.
+  \item \texttt{coupon} $\in$ \{Carry out \& Take away, Coffee House, Restaurant(20-50)\} AND \texttt{CoffeeHouse} $\in$ \{1\textasciitilde3, 4\textasciitilde8, gt8\} $\rightarrow$ accept (2299 train / 747 val samples, Val accuracy $0.663$). Drivers who visit coffee houses at least once a month tend to accept these coupons.
+\end{itemize}
+Entropy and log\_loss give the same results because scikit-learn uses the same criterion for both, and gini and entropy behave similarly because both measure node impurity in a similar way. As \texttt{max\_features} decreases, both the tree correlation ($0.234 \to 0.096$) and the single-tree score ($0.606 \to 0.564$) drop. Lower correlation reduces the variance of the averaged forest, but weaker trees reduce its accuracy, so the forest is best at a middle point ($0.701$ at $0.5$). As the number of trees grows, OOB and Val scores reach a plateau (Table~\ref{tab:q4_rf_tree_correlation}, Fig.~\ref{fig:q4_rf_curves}, Fig.~\ref{fig:q4_rf_tree_correlation}). In boosting, a smaller learning rate needs more iterations to reach its best point (Table~\ref{tab:q4_boosting_best_iterations}), and in GB the train score keeps increasing while the Val score levels off (Fig.~\ref{fig:q4_boosting_staged_macro_f1}). Boosting trains learners one after another, and each new learner focuses on the errors of the previous ones, while bagging trains trees independently and averages them. GB and RF reach the highest accuracy, but their costs are higher than DT and LR (Table~\ref{tab:q4_q4_comparison}). Feature importance can be misleading: \texttt{random\_high\_cardinality} is 4th in MDI but 23rd in permutation importance, because MDI is biased towards features with many values. \texttt{coupon\_copy} shares its importance with \texttt{coupon}, and the MDI and permutation rankings differ in some places (Table~\ref{tab:q4_misleading_importance_addon}, Fig.~\ref{fig:q4_importance_mdi_vs_permutation}).
+
+\FloatBarrier
+%======================================================================
+\section{Error Analysis, Robustness, Uncertainty and Limitations}
+\label{sec:errors}
+
+\subsection{Error analysis (Q2e)}
+All 737 misclassified Validation rows of the finalized Q2 candidate (Logistic Regression) were tagged automatically (\code{results/q2/tables/misclassified_val.csv}); 15 rows sampled by error type and confidence are in \code{error_sample_15.csv}.
+\fig[0.85]{q2}{error_rate_by_category}{Validation error rate per category (numbers: support).}
+\fig[0.6]{q2}{confidence_histogram}{Confidence $|p-0.5|$ of correct and wrong Validation predictions.}
+
+The category-based error rates (Fig.~\ref{fig:q2_error_rate_by_category}, Table~\ref{tab:q2_error_rate_by_category}) show that errors are more frequent for Restaurant(20-50) ($0.391$), Bar ($0.362$), Work ($0.353$), 7AM ($0.353$) and 10PM ($0.359$), probably because drivers' decisions are less consistent in these situations. In the confidence histogram (Fig.~\ref{fig:q2_confidence_histogram}), a large part of the errors are near the threshold (low $\vert p-0.5\vert$). Without looking at the test labels, reasonable improvements are adding interactions between \texttt{coupon} and \texttt{time}/\texttt{destination}, or using ensemble models.
+
+\subsection{Cross-validation comparison and robustness (Q5a,b)}
+\tab{q5}{cv_comparison}
+\fig[0.7]{q5}{cv_per_fold_boxplot}{Per-fold Macro-F1 of the seven candidates (3 $\times$ 5 group-aware folds).}
+\tab{q5}{robustness_summary}
+\fig[0.65]{q5}{robustness_missing_features}{Validation Macro-F1 versus the probability that an answer is missing (mean $\pm$ std over 5 masks).}
+\fig[0.65]{q5}{robustness_category_corruption}{Validation Macro-F1 versus the probability that a category is replaced.}
+
+In $3\times 5$-fold CV (Table~\ref{tab:q5_cv_comparison}, Fig.~\ref{fig:q5_cv_per_fold_boxplot}), GB ($0.694 \pm 0.020$, range $0.657$--$0.726$) and RF ($0.693 \pm 0.021$, range $0.666$--$0.730$) are the top two, and the difference between them is small compared with the std across folds. In the missing-data scenario (Table~\ref{tab:q5_robustness_summary}, Fig.~\ref{fig:q5_robustness_missing_features}), the same masks are used for all models. At $p=0.3$, the relative drop is $0.065$ for LR and $0.071$ for k-NN, but $0.131$ for GB. Replacing many values with the median or ``missing'' may affect the thresholds and interactions learned by trees more. In the category-corruption scenario (Table~\ref{tab:q5_robustness_summary}, Fig.~\ref{fig:q5_robustness_category_corruption}), the relative drop at $p=0.3$ is $0.068$ for NB, $0.155$ for DT and $0.150$ for GB, and the upper-middle ranking is mostly kept. At $p=0.5$, all models fall into the $0.523$--$0.547$ band under category corruption (and $0.518$--$0.613$ with missing answers), which shows that differences between models become smaller under heavy noise.
+
+\subsection{Uncertainty of model differences (Q5c)}
+The compared pairs were chosen by a fixed rule: the two best models by mean repeated-CV Macro-F1, and the best ensemble versus the best linear/probabilistic model.
+\tab{q5}{paired_bootstrap}
+\fig[0.8]{q5}{bootstrap_gradient_boosting_vs_random_forest}{Bootstrap distribution of the Macro-F1 difference between gradient boosting and random forest (dashed: 95\% interval).}
+\fig[0.8]{q5}{bootstrap_gradient_boosting_vs_logistic_regression}{Bootstrap distribution of the Macro-F1 difference between gradient boosting and Logistic Regression.}
+
+A paired bootstrap with $B=10{,}000$ resamples was applied with two sampling units: rows and participants (clusters) (Table~\ref{tab:q5_paired_bootstrap}). For GB $-$ RF, the 95\% confidence interval contains $0$, so this data does not support a clear advantage for either model, although the difference tends to be positive. For GB $-$ LR, the interval excludes $0$, so GB gives a statistically supported improvement over LR. The participant-based intervals are wider than the row-based ones because they take into account the dependence between rows of the same person, so the participant is the correct unit for this data. These intervals do not guarantee generalization to other datasets or the final test performance.
+
+\subsection{Limitations and threats to validity}
+The rebuilt participant IDs are based on a hash of personal columns, so they may be approximate: two people with identical answers would share one ID, which can affect group boundaries. Some best hyperparameters are at the edge of the grid (GB $n=800$, DT min\_samples\_leaf$=100$, NB $\alpha=0.01$), so better values may lie outside the searched range. The MCDA rubric scores are subjective, so the choice of weights and scores can affect the result. Timing results depend on the hardware used. A single Train/Val/Test split carries sampling variance. Finally, the survey data is limited to a specific context and group of participants, so care is needed when generalizing to other settings.
+
+\FloatBarrier
+%======================================================================
+\section{Final Model Selection and Test-Set Evaluation}
+\label{sec:selection}
+
+\paragraph{Multi-criteria selection (Q5d).} Criteria: predictive performance (mean repeated-CV Macro-F1), robustness (normalized area under the missing-answer degradation curve), interpretability and simplicity (rubric scores 1--5), training cost (fit time) and inference cost (ms per 1,000 rows). Criteria were min-max normalized with costs inverted and combined with the base weights predictive 0.40, robustness 0.20, interpretability 0.15, training cost 0.05, inference cost 0.10 and simplicity 0.10. The sensitivity analysis scaled each weight by 0.5--2, drew 10,000 Dirichlet weight vectors centred on the base weights and 10,000 uniform ones, and replaced min-max by rank normalization.
+
+\tab{q5}{mcda_raw}
+\tab{q5}{mcda_scores}
+\fig[0.7]{q5}{mcda_one_at_a_time}{Winner of the MCDA when one weight is scaled and the weights are renormalized.}
+\fig{q5}{mcda_dirichlet_frequency}{Share of 10,000 random weight vectors for which each model ranks first (Dirichlet centred on the base weights, and uniform).}
+
+In an in-vehicle recommendation setting, speed, low latency and explainability matter, so besides predictive power ($0.40$) and robustness ($0.20$), the weights include interpretability ($0.15$), inference cost ($0.10$), simplicity ($0.10$) and training cost ($0.05$). The interpretability and simplicity rubric scores reflect the goal of keeping the model's decisions easy to explain and the model easy to maintain. In the one-at-a-time weight changes, the winner changes in 5 of 30 settings (Fig.~\ref{fig:q5_mcda_one_at_a_time}). In 10,000 Dirichlet draws, LR ranks first most often (Table~\ref{tab:q5_mcda_sensitivity_dirichlet}, Fig.~\ref{fig:q5_mcda_dirichlet_frequency}), and rank normalization gives the same winner. The weights were frozen before the test. However, if the predictive weight is raised strongly, ensemble models can move ahead.
+
+\paragraph{Frozen test evaluation (Q5e, Q3).} All hyperparameters, the decision threshold (0.5) and the selection rule were written to a frozen-configuration file before the test partition was read; each frozen candidate was refit on Train + Validation and evaluated once. The pre-declared rules selected Logistic Regression (MCDA winner, classification) and the random forest (lowest CV RMSE, regression).
+
+\tab{q5}{test_results}
+\tab{q5}{val_vs_test}
+\tab{q5}{test_confusion_selected}
+\tab{q3}{test_results}
+
+On the test set, the selected Logistic Regression reaches Macro-F1 $= 0.641$ (95\% CI: $[0.612, 0.669]$), accuracy $0.655$ and ROC-AUC $= 0.697$, and the selected Random Forest regressor reaches MAE $= 5.256$ K, RMSE $= 9.949$ K and $R^2 = 0.915$ (Table~\ref{tab:q5_test_results}, Table~\ref{tab:q3_test_results}). All classifiers drop from Val to Test (LR: $-0.034$; Table~\ref{tab:q5_val_vs_test}). This may come from the different participant groups and the class ratio of the test set, which means it likely reflects a new group distribution rather than selection bias. Although the selected LR does not have the highest test Macro-F1 (GB $0.684$, RF $0.682$; Table~\ref{tab:q5_test_results}), freezing the rules before the test is the correct protocol for honest and leakage-free evaluation. In conclusion, I think the selection is consistent with the protocol, but when high predictive performance is the main priority, ensemble models should also be considered as a strong alternative.
+
+%======================================================================
+\section{LLM Usage Disclosure}
+\label{sec:llm}
+Claude Code (Anthropic, model Claude Opus 5.5) was used, as permitted, for coding, debugging and environment setup: it generated the data-loading, preprocessing, experiment, testing and packaging code from a written specification by the student, and helped debug performance problems and plotting/labelling bugs (listed in \code{results/LLM_USAGE_NOTES.md}). It also produced this LaTeX skeleton: document structure, placement of tables and figures, factual captions, and factual descriptions of the implemented methods and settings. All numbers come from the scripts; no result was written by hand. Apart from the ``Design choices'' paragraph (see below), no scientific interpretation was generated by the LLM; all other discussion was written by the student.
+
+\paragraph{Prompts:} The main prompt was the written specification \code{docs/CENG463_Midterm_ClaudeCode_Prompt.md} (included in the submission) together with the exam PDF, with the instructions to work step by step, ask about ambiguities, keep the code simple with descriptive names, and test every unit. Follow-up instructions, in order: add checkpoints to every question script (the Q3--Q5 scripts were then run by the student); check and analyze the finished results; run the reproducibility phase; build a LaTeX skeleton without interpretation; clean and reorganize the project folder; make the report compile on Overleaf and use a more compact A4 layout; list, per interpretation box, which tables and figures to look at and which points to address (given as questions, without conclusions); insert the student-written paragraphs into their boxes and convert hard-coded table/figure numbers into cross-references; and copy the student's own preprocessing reasons from Section~\ref{sec:audit} into the last column of Table~\ref{tab:q1_preprocessing_by_family}.
+
+\paragraph{Other tool use:} A chat LLM (Claude, Anthropic) was used to draft the ``Design choices'' paragraph in Section~\ref{sec:methods}. I checked it against my results and edited it. No other tools were used.
+
+%======================================================================
+\section{References and Reproducibility Appendix}
+\label{sec:reproducibility}
+
+\paragraph{Repository:} \url{TODO-REPOSITORY-LINK}
+
+\paragraph{Commands:} From the repository root (Python 3.10, virtual environment):
+\begin{verbatim}
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+python src/download_data.py
+python src/env_info.py
+python -m pytest tests -q
+python src/q1_data_leakage.py
+python src/q2_classifiers.py
+python src/q3_regression.py
+python src/q4_trees_ensembles.py
+python src/q5_selection.py
+\end{verbatim}
+\code{scripts/run_all.sh} / \code{scripts/run_all.ps1} run all steps. Saved splits are in \code{data/splits/}, dataset checksums in \code{data/raw/CHECKSUMS.txt}, and all hyperparameter grids, seeds, corruption levels and MCDA settings in \code{src/config.py}.
+
+\paragraph{Reproducibility check.} A complete rerun from scratch without test access (\code{scripts/reproduce_check.ps1}, output in \code{results/reproducibility_check.txt}) reproduced 68 of 73 result tables exactly (tolerance $10^{-9}$); the remaining differences stem only from measured fit times entering the MCDA cost criterion (score differences $\le 0.009$) and did not change the selected model, the MCDA ranking or any one-at-a-time sensitivity winner.
+
+\begin{thebibliography}{10}
+\bibitem{wang2017} Wang, T., Rudin, C., Doshi-Velez, F., Liu, Y., Klampfl, E., MacNeille, P.: A Bayesian framework for learning rule sets for interpretable classification. Journal of Machine Learning Research \textbf{18}(70), 1--37 (2017)
+\bibitem{coupon_uci} In-Vehicle Coupon Recommendation. UCI Machine Learning Repository (2020). DOI 10.24432/C5GS4P, licence CC BY 4.0
+\bibitem{hamidieh2018} Hamidieh, K.: A data-driven statistical model for predicting the critical temperature of a superconductor. Computational Materials Science \textbf{154}, 346--354 (2018)
+\bibitem{supercon_uci} Superconductivity Data. UCI Machine Learning Repository (2018). DOI 10.24432/C53P47, licence CC BY 4.0
+\bibitem{sklearn} Pedregosa, F., et al.: Scikit-learn: Machine learning in Python. Journal of Machine Learning Research \textbf{12}, 2825--2830 (2011)
+\bibitem{imblearn} Lema\^{i}tre, G., Nogueira, F., Aridas, C.K.: Imbalanced-learn: A Python toolbox to tackle the curse of imbalanced datasets in machine learning. Journal of Machine Learning Research \textbf{18}(17), 1--5 (2017)
+\bibitem{breiman2001} Breiman, L.: Random forests. Machine Learning \textbf{45}(1), 5--32 (2001)
+\bibitem{freund1997} Freund, Y., Schapire, R.E.: A decision-theoretic generalization of on-line learning and an application to boosting. Journal of Computer and System Sciences \textbf{55}(1), 119--139 (1997)
+\bibitem{friedman2001} Friedman, J.H.: Greedy function approximation: A gradient boosting machine. Annals of Statistics \textbf{29}(5), 1189--1232 (2001)
+\bibitem{efron1993} Efron, B., Tibshirani, R.J.: An Introduction to the Bootstrap. Chapman \& Hall, New York (1993)
+\end{thebibliography}
+
+\appendix
+\section{Additional Tables}
+\tab{q1}{sampling_deviation_splits}
+\tab{q1}{sampling_deviation_cv_folds}
+\tab{q1}{small_sample_stress}
+\tab{q2}{imbalance_induced}
+\tab{q4}{rf_tree_correlation}
+\tab{q4}{boosting_best_iterations}
+\tab{q5}{mcda_sensitivity_dirichlet}
+\tab{q1}{audit_table}
+\tab{q2}{error_rate_by_category}
+\tab{q4}{tree_paths}
+\tab{q3}{coef_compare_families}
+\tab{q5}{test_per_class}
+
+\end{document}

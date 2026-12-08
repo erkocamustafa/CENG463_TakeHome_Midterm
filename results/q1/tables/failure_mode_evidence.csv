@@ -1,0 +1,11 @@
+failure_mode,setting,value,unit
+group leakage,LR: row-level minus group-aware CV Macro-F1,0.028041288181562707,Macro-F1 gap
+group leakage,kNN (k=5): row-level minus group-aware CV Macro-F1,0.030917837672636228,Macro-F1 gap
+group leakage,RF (default): row-level minus group-aware CV Macro-F1,0.05425573990221366,Macro-F1 gap
+duplicate contamination (no dedup),"stratified split of raw data, val",26.0,rows with exact feature duplicate in train
+duplicate contamination (no dedup),"stratified split of raw data, test",25.0,rows with exact feature duplicate in train
+duplicate contamination (no dedup),"group_stratified split of raw data, val",0.0,rows with exact feature duplicate in train
+duplicate contamination (no dedup),"group_stratified split of raw data, test",0.0,rows with exact feature duplicate in train
+selection on evaluation data,"best of 24 LR configs chosen on Val half A, minus its score on half B (mean of 50 group halvings)",0.014004202286028326,Macro-F1 optimism
+selection on evaluation data,config chosen by CV on Train: score on half A minus half B (mean of 50 halvings),-0.0007957052011484822,Macro-F1 optimism
+target-derived feature,"INVALID respondent rate minus valid target encoding, CV Macro-F1",0.07717589746607645,Macro-F1 gap

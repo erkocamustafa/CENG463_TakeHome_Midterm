@@ -1,0 +1,30 @@
+{
+  "best_params": {
+    "dummy": {},
+    "ols": {},
+    "hist_gradient_boosting": {},
+    "ridge": {
+      "model__alpha": 0.05623413251903491
+    },
+    "lasso": {
+      "model__alpha": 0.00039810717055349735
+    },
+    "decision_tree": {
+      "max_depth": 15,
+      "min_samples_leaf": 5
+    },
+    "random_forest": {
+      "max_features": 0.33,
+      "min_samples_leaf": 1
+    }
+  },
+  "selection_metric": "CV RMSE (5-fold GroupKFold on Train)",
+  "selection_rule": "lowest CV RMSE among non-dummy models",
+  "selected_model": "random_forest",
+  "split_hashes": {
+    "coupon.json": "b5b6a424fd98663c163bdf5fbf74b30592899254af045f237c677b9019d3fee5",
+    "coupon_tuning_folds.json": "90eca627a12c7dd614df101e893ec92eea07fbff043d3108414bea0e510763f1",
+    "supercon.json": "120e68bfb96dfb3c4a509943f791394d9e8de660eba7ed74eec3546b48458235",
+    "supercon_tuning_folds.json": "922b0602ff8e50f2d9101939495de0d0319752e5d75957014332b285f8485c0f"
+  }
+}

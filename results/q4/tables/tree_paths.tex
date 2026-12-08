@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\caption{Root-to-leaf paths of the depth-3 decision tree with Train support, class counts, prediction and leaf accuracy on Validation.}
+\label{tab:q4_tree_paths}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}rrrlrr}
+\toprule
+Rule & Train samples & Train reject & Train accept & Prediction & Val samples & Leaf Val accuracy \\
+\midrule
+coupon in \{missing/unknown, Bar, Carry out \& Take away, Coffee House, Restaurant(20-50)\} AND CoffeeHouse in \{missing/unknown, never, less1\} AND coupon in \{missing/unknown, Bar, Carry out \& Take away\} & 1352 & 599 & 753 & accept & 418 & 0.596 \\
+coupon in \{missing/unknown, Bar, Carry out \& Take away, Coffee House, Restaurant(20-50)\} AND CoffeeHouse in \{missing/unknown, never, less1\} AND coupon in \{Coffee House, Restaurant(20-50), Restaurant(<20)\} & 1717 & 1100 & 617 & reject & 506 & 0.660 \\
+coupon in \{missing/unknown, Bar, Carry out \& Take away, Coffee House, Restaurant(20-50)\} AND CoffeeHouse in \{1\textasciitilde 3, 4\textasciitilde 8, gt8\} AND coupon in \{missing/unknown, Bar\} & 579 & 306 & 273 & reject & 194 & 0.541 \\
+coupon in \{missing/unknown, Bar, Carry out \& Take away, Coffee House, Restaurant(20-50)\} AND CoffeeHouse in \{1\textasciitilde 3, 4\textasciitilde 8, gt8\} AND coupon in \{Carry out \& Take away, Coffee House, Restaurant(20-50), Restaurant(<20)\} & 2299 & 813 & 1486 & accept & 747 & 0.663 \\
+coupon in \{Restaurant(<20)\} AND toCoupon\_GEQ25min <= 0.50 AND expiration in \{missing/unknown, 2h\} & 703 & 236 & 467 & accept & 227 & 0.714 \\
+coupon in \{Restaurant(<20)\} AND toCoupon\_GEQ25min <= 0.50 AND expiration in \{1d\} & 784 & 134 & 650 & accept & 255 & 0.831 \\
+coupon in \{Restaurant(<20)\} AND toCoupon\_GEQ25min > 0.50 AND passenger in \{missing/unknown, Alone, Friend(s)\} & 170 & 126 & 44 & reject & 42 & 0.667 \\
+coupon in \{Restaurant(<20)\} AND toCoupon\_GEQ25min > 0.50 AND passenger in \{Kid(s), Partner\} & 19 & 2 & 17 & accept & 7 & 0.857 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

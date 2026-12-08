@@ -1,0 +1,9 @@
+model_a,model_b,predictions,sampling_unit,resamples,n_units,delta_macro_f1,ci95_low,ci95_high,fraction_delta_gt0
+gradient_boosting,random_forest,validation,row,10000,2396,0.008774161235872824,-0.002831413766666749,0.020395076940724077,0.9291
+gradient_boosting,random_forest,validation,respondent (cluster),10000,110,0.008774161235872824,-0.004239880311847912,0.021148895088686146,0.9108
+gradient_boosting,random_forest,"out-of-fold (Train, rep 1)",row,10000,7623,0.00057989854809537,-0.006004589849534231,0.007174569928685178,0.5669
+gradient_boosting,random_forest,"out-of-fold (Train, rep 1)",respondent (cluster),10000,343,0.00057989854809537,-0.007232246403548203,0.008556437072842697,0.5619
+gradient_boosting,logistic_regression,validation,row,10000,2396,0.03521909711258597,0.018014790659672014,0.05197860523310039,0.9997
+gradient_boosting,logistic_regression,validation,respondent (cluster),10000,110,0.03521909711258597,0.014151486773612602,0.05656712894677457,0.9996
+gradient_boosting,logistic_regression,"out-of-fold (Train, rep 1)",row,10000,7623,0.031257723402841386,0.02180738551168259,0.04077654458642767,1.0
+gradient_boosting,logistic_regression,"out-of-fold (Train, rep 1)",respondent (cluster),10000,343,0.031257723402841386,0.019082578208768054,0.043307554493564736,1.0

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\caption{Random forest train, out-of-bag and Validation Macro-F1 versus number of trees (OOB coverage is the share of rows with an OOB prediction).}
+\label{tab:q4_rf_curve_n_estimators}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{rrrrr}
+\toprule
+N estimators & Train Macro-F1 & OOB Macro-F1 & OOB coverage & Val Macro-F1 \\
+\midrule
+1 & 0.682 & 0.492 & 1.000 & 0.605 \\
+5 & 0.766 & 0.649 & 1.000 & 0.672 \\
+10 & 0.778 & 0.687 & 1.000 & 0.693 \\
+25 & 0.784 & 0.705 & 1.000 & 0.691 \\
+50 & 0.782 & 0.712 & 1.000 & 0.692 \\
+100 & 0.783 & 0.717 & 1.000 & 0.704 \\
+200 & 0.781 & 0.716 & 1.000 & 0.699 \\
+400 & 0.782 & 0.718 & 1.000 & 0.703 \\
+600 & 0.782 & 0.718 & 1.000 & 0.701 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

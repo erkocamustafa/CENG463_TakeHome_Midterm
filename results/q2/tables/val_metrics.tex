@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\caption{Validation metrics of the tuned classifiers (refit on Train, threshold 0.5).}
+\label{tab:q2_val_metrics}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Accuracy & Macro-F1 & Balanced accuracy & ROC-AUC & PR-AUC class1 & PR-AUC class0 & Brier & Recall class0 & Recall class1 \\
+\midrule
+Dummy & 0.584 & 0.369 & 0.500 & 0.500 & 0.584 & 0.416 & 0.416 & 0.000 & 1.000 \\
+Logistic Regression & 0.692 & 0.674 & 0.672 & 0.727 & 0.751 & 0.649 & 0.206 & 0.550 & 0.794 \\
+Naive Bayes & 0.657 & 0.635 & 0.634 & 0.703 & 0.745 & 0.602 & 0.222 & 0.494 & 0.773 \\
+k-NN & 0.686 & 0.665 & 0.663 & 0.734 & 0.777 & 0.660 & 0.204 & 0.525 & 0.801 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

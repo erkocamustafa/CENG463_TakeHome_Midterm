@@ -1,0 +1,43 @@
+{
+  "specs": {
+    "logistic_regression": {
+      "name": "logistic_regression",
+      "variant": null,
+      "params": {
+        "model__C": 0.1,
+        "model__class_weight": null,
+        "preprocess__name": "ordinal_numeric"
+      }
+    },
+    "naive_bayes": {
+      "name": "naive_bayes",
+      "variant": "categorical",
+      "params": {
+        "model__alpha": 0.01,
+        "model__fit_prior": true
+      }
+    },
+    "knn": {
+      "name": "knn",
+      "variant": null,
+      "params": {
+        "model__metric": "manhattan",
+        "model__n_neighbors": 21,
+        "model__weights": "distance",
+        "preprocess__name": "ordinal_numeric"
+      }
+    },
+    "dummy": {
+      "name": "dummy",
+      "variant": "most_frequent",
+      "params": {}
+    }
+  },
+  "cv_ranking": [
+    "logistic_regression",
+    "knn",
+    "naive_bayes"
+  ],
+  "finalized_candidate": "logistic_regression",
+  "rule": "finalized candidate = highest CV Macro-F1 among LR, NB, kNN"
+}

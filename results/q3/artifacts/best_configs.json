@@ -1,0 +1,23 @@
+{
+  "best_params": {
+    "dummy": {},
+    "ols": {},
+    "hist_gradient_boosting": {},
+    "ridge": {
+      "model__alpha": 0.05623413251903491
+    },
+    "lasso": {
+      "model__alpha": 0.00039810717055349735
+    },
+    "decision_tree": {
+      "max_depth": 15,
+      "min_samples_leaf": 5
+    },
+    "random_forest": {
+      "max_features": 0.33,
+      "min_samples_leaf": 1
+    }
+  },
+  "best_linear": "lasso",
+  "best_nonlinear": "random_forest"
+}

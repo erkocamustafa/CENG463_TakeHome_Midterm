@@ -1,0 +1,6 @@
+experiment,feature,mdi,mdi_rank,permutation_mean,permutation_rank,n_features
+ADD-ON: random columns,random_high_cardinality,0.06319768661768226,4,-0.0037723330713739676,23,24
+ADD-ON: random columns,random_binary,0.006116872798786034,24,-0.0012602399711692468,17,24
+ADD-ON: random columns,coupon,0.23656011454632184,1,0.13598344430502884,1,24
+ADD-ON: duplicated coupon,coupon_copy,0.12453036488863108,2,0.047004154640000614,3,23
+ADD-ON: duplicated coupon,coupon,0.1294548384446303,1,0.06021702750974582,1,23

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\caption{Induced imbalance: class 0 subsampled in Train only; Logistic Regression with and without class weighting evaluated on the unchanged Validation set.}
+\label{tab:q2_imbalance_induced}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrlrrrr}
+\toprule
+Class0 share requested & Class0 share actual & Train rows & Class weight & Val accuracy & Val Macro-F1 & Val recall class0 & Dummy Val accuracy \\
+\midrule
+original & 0.435 & 7623 & None & 0.692 & 0.674 & 0.550 & 0.584 \\
+original & 0.435 & 7623 & balanced & 0.682 & 0.676 & 0.648 & 0.584 \\
+0.3 & 0.300 & 6153 & None & 0.669 & 0.599 & 0.300 & 0.584 \\
+0.3 & 0.300 & 6153 & balanced & 0.677 & 0.671 & 0.641 & 0.584 \\
+0.2 & 0.200 & 5384 & None & 0.619 & 0.476 & 0.115 & 0.584 \\
+0.2 & 0.200 & 5384 & balanced & 0.684 & 0.676 & 0.641 & 0.584 \\
+0.1 & 0.100 & 4786 & None & 0.586 & 0.375 & 0.006 & 0.584 \\
+0.1 & 0.100 & 4786 & balanced & 0.667 & 0.658 & 0.606 & 0.584 \\
+0.05 & 0.050 & 4534 & None & 0.584 & 0.369 & 0.000 & 0.584 \\
+0.05 & 0.050 & 4534 & balanced & 0.671 & 0.660 & 0.594 & 0.584 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

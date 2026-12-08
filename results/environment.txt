@@ -1,0 +1,17 @@
+OS: Windows-10-10.0.26300-SP0
+CPU: AMD Ryzen 7 5800H with Radeon Graphics
+Physical cores: 8, logical cores: 16
+RAM: 15.4 GiB
+GPU (not used): AMD Radeon(TM) Graphics, NVIDIA GeForce RTX 3050 Ti Laptop GPU
+Python: 3.10.9
+numpy: 2.2.6
+pandas: 2.3.3
+scipy: 1.15.3
+scikit-learn: 1.7.2
+imbalanced-learn: 0.14.2
+matplotlib: 3.10.9
+joblib: 1.6.0
+requests: 2.34.2
+tabulate: 0.10.0
+pytest: 9.2.0
+Git commit: not a git repository

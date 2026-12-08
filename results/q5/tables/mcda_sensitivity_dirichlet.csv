@@ -1,0 +1,8 @@
+model,dirichlet_centred,dirichlet_uniform
+logistic_regression,0.5201,0.673
+naive_bayes,0.0,0.0
+knn,0.0,0.0
+decision_tree,0.4081,0.3124
+random_forest,0.0572,0.0084
+adaboost,0.0,0.0
+gradient_boosting,0.0146,0.0062

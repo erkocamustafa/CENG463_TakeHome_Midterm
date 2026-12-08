@@ -1,0 +1,22 @@
+|--- coupon <= 3.50
+|   |--- CoffeeHouse <= 1.50
+|   |   |--- coupon <= 1.50
+|   |   |   |--- class: 1
+|   |   |--- coupon >  1.50
+|   |   |   |--- class: 0
+|   |--- CoffeeHouse >  1.50
+|   |   |--- coupon <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- coupon >  0.50
+|   |   |   |--- class: 1
+|--- coupon >  3.50
+|   |--- toCoupon_GEQ25min <= 0.50
+|   |   |--- expiration <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- expiration >  0.50
+|   |   |   |--- class: 1
+|   |--- toCoupon_GEQ25min >  0.50
+|   |   |--- passenger <= 1.50
+|   |   |   |--- class: 0
+|   |   |--- passenger >  1.50
+|   |   |   |--- class: 1

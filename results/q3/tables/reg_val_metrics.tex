@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\caption{Regression metrics in Kelvin on Train (resubstitution), 5-fold group CV (mean and standard deviation) and Validation.}
+\label{tab:q3_reg_val_metrics}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Train MAE & Train RMSE & Train R2 & CV MAE & CV RMSE & CV R2 & Val MAE & Val RMSE & Val R2 \\
+\midrule
+Dummy & 29.277 & 34.248 & 0.000 & 29.282 ± 0.731 & 34.244 ± 0.700 & -0.000 ± 0.000 & 29.424 & 34.378 & -0.000 \\
+OLS & 13.199 & 17.318 & 0.744 & 13.427 ± 0.312 & 17.545 ± 0.411 & 0.737 ± 0.010 & 13.541 & 18.140 & 0.722 \\
+Hist. Gradient Boosting & 5.364 & 8.282 & 0.942 & 6.845 ± 0.139 & 10.801 ± 0.217 & 0.900 ± 0.005 & 7.121 & 11.188 & 0.894 \\
+Ridge & 13.198 & 17.318 & 0.744 & 13.426 ± 0.311 & 17.545 ± 0.409 & 0.737 ± 0.010 & 13.540 & 18.141 & 0.722 \\
+Lasso & 13.195 & 17.319 & 0.744 & 13.423 ± 0.312 & 17.544 ± 0.408 & 0.737 ± 0.010 & 13.538 & 18.145 & 0.721 \\
+Decision Tree & 4.312 & 7.613 & 0.951 & 7.697 ± 0.364 & 13.394 ± 0.696 & 0.846 ± 0.018 & 7.544 & 13.182 & 0.853 \\
+Random Forest & 2.693 & 5.086 & 0.978 & 6.062 ± 0.233 & 10.366 ± 0.505 & 0.908 ± 0.009 & 5.930 & 10.033 & 0.915 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

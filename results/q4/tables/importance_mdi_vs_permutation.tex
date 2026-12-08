@@ -1,0 +1,78 @@
+\begin{table}[htbp]
+\caption{TODO caption (importance mdi vs permutation)}
+\label{tab:q4_importance_mdi_vs_permutation}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrr}
+\toprule
+Model & Feature & MDI & Permutation \\
+\midrule
+Decision Tree & destination & 0.018 & 0.003 ± 0.003 \\
+Decision Tree & passenger & 0.000 & 0.000 ± 0.000 \\
+Decision Tree & weather & 0.000 & 0.000 ± 0.000 \\
+Decision Tree & coupon & 0.404 & 0.140 ± 0.010 \\
+Decision Tree & gender & 0.009 & 0.004 ± 0.002 \\
+Decision Tree & maritalStatus & 0.009 & 0.001 ± 0.001 \\
+Decision Tree & occupation & 0.006 & 0.000 ± 0.000 \\
+Decision Tree & time & 0.047 & 0.006 ± 0.002 \\
+Decision Tree & expiration & 0.089 & 0.013 ± 0.004 \\
+Decision Tree & age & 0.021 & 0.000 ± 0.000 \\
+Decision Tree & education & 0.000 & 0.000 ± 0.000 \\
+Decision Tree & income & 0.021 & -0.001 ± 0.002 \\
+Decision Tree & Bar & 0.124 & 0.031 ± 0.004 \\
+Decision Tree & CoffeeHouse & 0.135 & 0.058 ± 0.007 \\
+Decision Tree & CarryAway & 0.006 & 0.000 ± 0.000 \\
+Decision Tree & RestaurantLessThan20 & 0.010 & -0.002 ± 0.001 \\
+Decision Tree & Restaurant20To50 & 0.010 & 0.002 ± 0.002 \\
+Decision Tree & temperature & 0.017 & 0.003 ± 0.002 \\
+Decision Tree & has\_children & 0.000 & 0.000 ± 0.000 \\
+Decision Tree & toCoupon\_GEQ15min & 0.000 & 0.000 ± 0.000 \\
+Decision Tree & toCoupon\_GEQ25min & 0.075 & 0.011 ± 0.002 \\
+Decision Tree & direction\_same & 0.000 & 0.000 ± 0.000 \\
+Random Forest & destination & 0.024 & 0.003 ± 0.003 \\
+Random Forest & passenger & 0.031 & 0.002 ± 0.002 \\
+Random Forest & weather & 0.033 & 0.005 ± 0.002 \\
+Random Forest & coupon & 0.243 & 0.136 ± 0.007 \\
+Random Forest & gender & 0.011 & -0.002 ± 0.001 \\
+Random Forest & maritalStatus & 0.021 & -0.000 ± 0.002 \\
+Random Forest & occupation & 0.054 & -0.004 ± 0.002 \\
+Random Forest & time & 0.050 & 0.006 ± 0.003 \\
+Random Forest & expiration & 0.060 & 0.028 ± 0.004 \\
+Random Forest & age & 0.043 & -0.004 ± 0.002 \\
+Random Forest & education & 0.033 & -0.002 ± 0.002 \\
+Random Forest & income & 0.043 & -0.003 ± 0.002 \\
+Random Forest & Bar & 0.079 & 0.028 ± 0.003 \\
+Random Forest & CoffeeHouse & 0.100 & 0.052 ± 0.007 \\
+Random Forest & CarryAway & 0.030 & -0.001 ± 0.002 \\
+Random Forest & RestaurantLessThan20 & 0.028 & -0.004 ± 0.002 \\
+Random Forest & Restaurant20To50 & 0.033 & 0.002 ± 0.002 \\
+Random Forest & temperature & 0.024 & 0.002 ± 0.002 \\
+Random Forest & has\_children & 0.010 & 0.000 ± 0.001 \\
+Random Forest & toCoupon\_GEQ15min & 0.016 & 0.005 ± 0.002 \\
+Random Forest & toCoupon\_GEQ25min & 0.022 & 0.003 ± 0.002 \\
+Random Forest & direction\_same & 0.012 & 0.001 ± 0.002 \\
+Gradient Boosting & destination & 0.023 & 0.011 ± 0.003 \\
+Gradient Boosting & passenger & 0.032 & 0.004 ± 0.002 \\
+Gradient Boosting & weather & 0.035 & 0.006 ± 0.003 \\
+Gradient Boosting & coupon & 0.271 & 0.128 ± 0.008 \\
+Gradient Boosting & gender & 0.011 & -0.002 ± 0.001 \\
+Gradient Boosting & maritalStatus & 0.017 & 0.003 ± 0.002 \\
+Gradient Boosting & occupation & 0.046 & -0.003 ± 0.003 \\
+Gradient Boosting & time & 0.046 & 0.010 ± 0.003 \\
+Gradient Boosting & expiration & 0.064 & 0.025 ± 0.004 \\
+Gradient Boosting & age & 0.037 & -0.004 ± 0.002 \\
+Gradient Boosting & education & 0.033 & 0.003 ± 0.002 \\
+Gradient Boosting & income & 0.035 & 0.003 ± 0.002 \\
+Gradient Boosting & Bar & 0.089 & 0.029 ± 0.003 \\
+Gradient Boosting & CoffeeHouse & 0.100 & 0.052 ± 0.005 \\
+Gradient Boosting & CarryAway & 0.031 & 0.002 ± 0.002 \\
+Gradient Boosting & RestaurantLessThan20 & 0.025 & -0.004 ± 0.002 \\
+Gradient Boosting & Restaurant20To50 & 0.036 & 0.005 ± 0.004 \\
+Gradient Boosting & temperature & 0.013 & 0.005 ± 0.002 \\
+Gradient Boosting & has\_children & 0.008 & 0.001 ± 0.002 \\
+Gradient Boosting & toCoupon\_GEQ15min & 0.012 & 0.005 ± 0.002 \\
+Gradient Boosting & toCoupon\_GEQ25min & 0.021 & 0.003 ± 0.001 \\
+Gradient Boosting & direction\_same & 0.014 & 0.000 ± 0.002 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

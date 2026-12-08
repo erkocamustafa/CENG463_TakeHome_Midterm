@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\caption{Add-on experiment: impurity (MDI) and permutation importance of random columns and of a duplicated coupon column in a random forest.}
+\label{tab:q4_misleading_importance_addon}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Experiment & Feature & MDI & MDI rank & Permutation mean & Permutation rank & N features \\
+\midrule
+ADD-ON: random columns & random\_high\_cardinality & 0.063 & 4 & -0.004 & 23 & 24 \\
+ADD-ON: random columns & random\_binary & 0.006 & 24 & -0.001 & 17 & 24 \\
+ADD-ON: random columns & coupon & 0.237 & 1 & 0.136 & 1 & 24 \\
+ADD-ON: duplicated coupon & coupon\_copy & 0.125 & 2 & 0.047 & 3 & 23 \\
+ADD-ON: duplicated coupon & coupon & 0.129 & 1 & 0.060 & 1 & 23 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

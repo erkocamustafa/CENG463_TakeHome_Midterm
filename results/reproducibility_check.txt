@@ -1,0 +1,11 @@
+Compared 73 CSV tables (timing columns and test tables excluded), tolerance 1e-09
+Tables with differences: 5
+q5\tables\mcda_raw.csv: column 'training_cost' max |diff| = 7.076e-01
+q5\tables\mcda_scores.csv: column 'training_cost' max |diff| = 4.172e-02
+q5\tables\mcda_scores.csv: column 'score' max |diff| = 9.184e-03
+q5\tables\mcda_sensitivity_dirichlet.csv: column 'dirichlet_centred' max |diff| = 7.300e-03
+q5\tables\mcda_sensitivity_dirichlet.csv: column 'dirichlet_uniform' max |diff| = 1.800e-03
+Missing in second run: []
+Summary lines that differ: 2
+- MCDA base-weight ranking: 1. logistic_regression (0.716), 2. decision_tree (0.703), 3. random_forest (0.551), 4. adaboost (0.502), 5. gradient_boosting (0.490), 6. naive_bayes (0.473), 7. knn (0.395)
+- Dirichlet first-place frequency (centred / uniform): logistic_regression 0.520/0.673, naive_bayes 0.000/0.000, knn 0.000/0.000, decision_tree 0.408/0.312, random_forest 0.057/0.008, adaboost 0.000/0.000, gradient_boosting 0.015/0.006

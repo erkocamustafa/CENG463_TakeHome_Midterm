@@ -1,0 +1,94 @@
+{
+  "candidates": {
+    "logistic_regression": {
+      "name": "logistic_regression",
+      "variant": null,
+      "params": {
+        "model__C": 0.1,
+        "model__class_weight": null,
+        "preprocess__name": "ordinal_numeric"
+      },
+      "representation": "ordinal_numeric"
+    },
+    "naive_bayes": {
+      "name": "naive_bayes",
+      "variant": "categorical",
+      "params": {
+        "model__alpha": 0.01,
+        "model__fit_prior": true
+      },
+      "representation": "nb_categorical"
+    },
+    "knn": {
+      "name": "knn",
+      "variant": null,
+      "params": {
+        "model__metric": "manhattan",
+        "model__n_neighbors": 21,
+        "model__weights": "distance",
+        "preprocess__name": "ordinal_numeric"
+      },
+      "representation": "ordinal_numeric"
+    },
+    "decision_tree": {
+      "name": "decision_tree",
+      "variant": null,
+      "params": {
+        "model__ccp_alpha": 0.001,
+        "model__criterion": "entropy",
+        "model__max_depth": 10,
+        "model__min_samples_leaf": 100
+      },
+      "representation": "tree"
+    },
+    "random_forest": {
+      "name": "random_forest",
+      "variant": null,
+      "params": {
+        "model__max_depth": 8,
+        "model__max_features": 0.5,
+        "model__n_estimators": 600
+      },
+      "representation": "tree"
+    },
+    "adaboost": {
+      "name": "adaboost",
+      "variant": null,
+      "params": {
+        "model__estimator__max_depth": 2,
+        "model__learning_rate": 1.0,
+        "model__n_estimators": 50
+      },
+      "representation": "tree"
+    },
+    "gradient_boosting": {
+      "name": "gradient_boosting",
+      "variant": null,
+      "params": {
+        "model__learning_rate": 0.01,
+        "model__max_depth": 4,
+        "model__n_estimators": 800,
+        "model__subsample": 0.8
+      },
+      "representation": "tree"
+    }
+  },
+  "decision_threshold": 0.5,
+  "selection_rule": "winner of MCDA with base weights (config.MCDA_WEIGHTS)",
+  "mcda_weights": {
+    "predictive": 0.4,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "training_cost": 0.05,
+    "inference_cost": 0.1,
+    "simplicity": 0.1
+  },
+  "selected_model": "logistic_regression",
+  "refit_on": "Train + Validation",
+  "split_hashes": {
+    "coupon.json": "b5b6a424fd98663c163bdf5fbf74b30592899254af045f237c677b9019d3fee5",
+    "coupon_tuning_folds.json": "90eca627a12c7dd614df101e893ec92eea07fbff043d3108414bea0e510763f1",
+    "supercon.json": "120e68bfb96dfb3c4a509943f791394d9e8de660eba7ed74eec3546b48458235",
+    "supercon_tuning_folds.json": "922b0602ff8e50f2d9101939495de0d0319752e5d75957014332b285f8485c0f"
+  }
+}

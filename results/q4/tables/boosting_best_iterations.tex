@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\caption{Boosting iteration with the highest Validation Macro-F1 per model and learning rate (other parameters at their tuned values).}
+\label{tab:q4_boosting_best_iterations}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Learning rate & Iteration & Train Macro-F1 & Val Macro-F1 \\
+\midrule
+AdaBoost & 0.010 & 775 & 0.675 & 0.683 \\
+AdaBoost & 0.050 & 757 & 0.691 & 0.700 \\
+AdaBoost & 0.100 & 547 & 0.696 & 0.700 \\
+AdaBoost & 0.500 & 103 & 0.696 & 0.700 \\
+AdaBoost & 1.000 & 202 & 0.734 & 0.702 \\
+Gradient Boosting & 0.010 & 623 & 0.748 & 0.711 \\
+Gradient Boosting & 0.050 & 277 & 0.793 & 0.712 \\
+Gradient Boosting & 0.100 & 199 & 0.808 & 0.713 \\
+Gradient Boosting & 0.200 & 14 & 0.719 & 0.714 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

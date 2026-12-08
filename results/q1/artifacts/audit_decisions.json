@@ -1,0 +1,21 @@
+{
+  "dropped_columns": [
+    "car",
+    "toCoupon_GEQ5min",
+    "direction_opp"
+  ],
+  "reasons": {
+    "car": "99.15% missing in train",
+    "toCoupon_GEQ5min": "constant in train",
+    "direction_opp": "exact complement of direction_same in train"
+  },
+  "computed_on": "train",
+  "confirmed_on": "val",
+  "holds_on_val": {
+    "car": true,
+    "toCoupon_GEQ5min": true,
+    "direction_opp": true
+  },
+  "exact_duplicates_removed_before_split": 74,
+  "conflicting_duplicate_rows_kept": 46
+}

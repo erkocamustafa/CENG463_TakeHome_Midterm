@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\caption{OLS with the k features most correlated with the target on Train: RMSE (K) versus k.}
+\label{tab:q3_curve_feature_count}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{rrrrr}
+\toprule
+Complexity & Train RMSE CV mean & CV RMSE & Train RMSE full & Val RMSE \\
+\midrule
+1 & 23.780 & 23.786 ± 0.439 & 23.782 & 23.936 \\
+2 & 23.763 & 23.788 ± 0.472 & 23.766 & 23.891 \\
+5 & 22.360 & 22.398 ± 0.540 & 22.365 & 22.200 \\
+10 & 21.835 & 21.893 ± 0.567 & 21.841 & 21.951 \\
+20 & 20.871 & 20.974 ± 0.384 & 20.881 & 20.780 \\
+40 & 19.037 & 19.239 ± 0.344 & 19.056 & 19.456 \\
+81 & 17.293 & 17.545 ± 0.411 & 17.318 & 18.140 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

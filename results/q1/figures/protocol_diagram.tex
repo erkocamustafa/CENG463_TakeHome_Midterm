@@ -1,0 +1,17 @@
+\begin{tikzpicture}[box/.style={draw,rounded corners,align=center,font=\scriptsize,minimum width=2.6cm,minimum height=1cm,fill=blue!8},testbox/.style={box,fill=red!10},>=stealth]
+\node[box] (raw) at (0,2) {Raw data \\ 12,684 rows};
+\node[box] (audit) at (3.2,2) {Audit + \\ exact-duplicate removal};
+\node[box] (split) at (6.4,2) {Group-aware split \\ (respondent id)};
+\node[box] (train) at (9.6,2) {Train 60\%: \\ 5-fold group CV \\ (tuning)};
+\node[box] (val) at (9.6,0) {Validation 20\%: \\ comparison, errors, \\ robustness, bootstrap};
+\node[box] (freeze) at (6.4,0) {Freeze configs \\ + selection rule};
+\node[box] (refit) at (3.2,0) {Refit on \\ Train+Val};
+\node[testbox] (test) at (0,0) {Test 20\%: \\ single evaluation};
+\draw[->] (raw) -- (audit);
+\draw[->] (audit) -- (split);
+\draw[->] (split) -- (train);
+\draw[->] (train) -- (val);
+\draw[->] (val) -- (freeze);
+\draw[->] (freeze) -- (refit);
+\draw[->] (refit) -- (test);
+\end{tikzpicture}

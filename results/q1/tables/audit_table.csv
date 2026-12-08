@@ -1,0 +1,28 @@
+column,role,semantic_type,dtype,n_unique,missing_count,missing_percent,most_frequent,most_frequent_percent,flags
+destination,feature,nominal,object,3,0,0.0,No Urgent Place,49.53484705140334,
+passenger,feature,nominal,object,4,0,0.0,Alone,57.5922421948912,
+weather,feature,nominal,object,3,0,0.0,Sunny,79.3834752444024,
+temperature,feature,numeric,int64,3,0,0.0,80,51.466414380321666,
+time,feature,ordinal,object,5,0,0.0,6PM,25.46515294859666,
+coupon,feature,nominal,object,5,0,0.0,Coffee House,31.5042573320719,
+expiration,feature,ordinal,object,2,0,0.0,1d,55.90507726269316,
+gender,feature,nominal,object,2,0,0.0,Female,51.33238725953958,
+age,feature,ordinal,object,8,0,0.0,21,20.916114790286976,
+maritalStatus,feature,nominal,object,5,0,0.0,Married partner,40.2081362346263,
+has_children,feature,binary,int64,2,0,0.0,0,58.58561967833491,
+education,feature,ordinal,object,6,0,0.0,Some college - no degree,34.30305897193314,
+occupation,feature,nominal,object,25,0,0.0,Unemployed,14.742983286029643,high cardinality
+income,feature,ordinal,object,9,0,0.0,$25000 - $37499,15.870387890255442,
+car,feature,nominal,object,5,12576,99.14853358561967,Scooter and motorcycle,20.37037037037037,>50% missing
+Bar,feature,ordinal,object,5,107,0.8435824660990224,never,41.32145980758528,
+CoffeeHouse,feature,ordinal,object,5,217,1.7108167770419427,less1,27.15168043635197,
+CarryAway,feature,ordinal,object,5,151,1.1904761904761905,1~3,37.27758716987154,
+RestaurantLessThan20,feature,ordinal,object,5,130,1.0249132765689057,1~3,42.823004620041424,
+Restaurant20To50,feature,ordinal,object,5,189,1.490066225165563,less1,48.63545418167267,
+toCoupon_GEQ5min,feature,binary,int64,1,0,0.0,1,100.0,constant
+toCoupon_GEQ15min,feature,binary,int64,2,0,0.0,1,56.14947965941344,
+toCoupon_GEQ25min,feature,binary,int64,2,0,0.0,0,88.0873541469568,
+direction_same,feature,binary,int64,2,0,0.0,0,78.52412488174078,
+direction_opp,feature,binary,int64,2,0,0.0,1,78.52412488174078,complement of direction_same
+Y,target,binary (target),int64,2,0,0.0,1,56.84326710816777,
+respondent_id,group,group id,object,567,0,0.0,Rfeee58af5a,0.8672343109429203,

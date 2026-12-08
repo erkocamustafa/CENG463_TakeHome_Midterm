@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\caption{Validation RMSE and mean residual (K) per true critical-temperature bin for the best linear and nonlinear models.}
+\label{tab:q3_rmse_by_tc_bin}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrr}
+\toprule
+Model & Tc bin kelvin & Rows & RMSE & Mean residual \\
+\midrule
+Lasso & 0-10 & 1546 & 14.992 & -4.316 \\
+Lasso & 10-30 & 968 & 18.570 & -7.150 \\
+Lasso & 30-77 & 966 & 17.588 & -3.456 \\
+Lasso & >77 & 815 & 23.074 & 20.130 \\
+Random Forest & 0-10 & 1546 & 4.934 & -1.743 \\
+Random Forest & 10-30 & 968 & 9.726 & -2.263 \\
+Random Forest & 30-77 & 966 & 12.916 & 0.162 \\
+Random Forest & >77 & 815 & 13.199 & 7.692 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

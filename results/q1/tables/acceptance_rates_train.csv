@@ -1,0 +1,11 @@
+variable,category,rows,acceptance_rate
+coupon,Bar,1220,0.3983606557377049
+coupon,Carry out & Take away,1406,0.7432432432432432
+coupon,Coffee House,2426,0.4983511953833471
+coupon,Restaurant(20-50),895,0.4346368715083799
+coupon,Restaurant(<20),1676,0.7028639618138425
+destination,Home,1948,0.5092402464065708
+destination,No Urgent Place,3810,0.6254593175853018
+destination,Work,1865,0.4997319034852547
+expiration,1d,4219,0.6186300071106897
+expiration,2h,3404,0.49853113983548764

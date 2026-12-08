@@ -1,0 +1,44 @@
+{
+  "specs": {
+    "decision_tree": {
+      "name": "decision_tree",
+      "variant": null,
+      "params": {
+        "model__ccp_alpha": 0.001,
+        "model__criterion": "entropy",
+        "model__max_depth": 10,
+        "model__min_samples_leaf": 100
+      }
+    },
+    "random_forest": {
+      "name": "random_forest",
+      "variant": null,
+      "params": {
+        "model__max_depth": 8,
+        "model__max_features": 0.5,
+        "model__n_estimators": 600
+      }
+    },
+    "adaboost": {
+      "name": "adaboost",
+      "variant": null,
+      "params": {
+        "model__estimator__max_depth": 2,
+        "model__learning_rate": 1.0,
+        "model__n_estimators": 50
+      }
+    },
+    "gradient_boosting": {
+      "name": "gradient_boosting",
+      "variant": null,
+      "params": {
+        "model__learning_rate": 0.01,
+        "model__max_depth": 4,
+        "model__n_estimators": 800,
+        "model__subsample": 0.8
+      }
+    }
+  },
+  "q2_reference": "logistic_regression",
+  "selection_metric": "CV Macro-F1 on 5 saved group-aware folds"
+}

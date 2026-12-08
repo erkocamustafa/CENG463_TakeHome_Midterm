@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\caption{Imbalance intervention: no weighting, class weights and training-only random over/under-sampling (CV on Train and Validation).}
+\label{tab:q2_imbalance_intervention_resampling}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Intervention & CV Macro-F1 & CV accuracy mean & Val Macro-F1 & Val accuracy & Val recall class0 minority & Val recall class1 \\
+\midrule
+Logistic Regression & none & 0.665 ± 0.020 & 0.676 & 0.674 & 0.692 & 0.550 & 0.794 \\
+Logistic Regression & class\_weight\_balanced & 0.663 ± 0.024 & 0.666 & 0.676 & 0.682 & 0.648 & 0.707 \\
+Logistic Regression & random\_oversampling & 0.665 ± 0.020 & 0.667 & 0.675 & 0.682 & 0.652 & 0.703 \\
+Logistic Regression & random\_undersampling & 0.661 ± 0.021 & 0.663 & 0.672 & 0.679 & 0.645 & 0.703 \\
+k-NN & none & 0.655 ± 0.005 & 0.670 & 0.665 & 0.686 & 0.525 & 0.801 \\
+k-NN & random\_oversampling & 0.658 ± 0.014 & 0.661 & 0.681 & 0.689 & 0.645 & 0.720 \\
+k-NN & random\_undersampling & 0.662 ± 0.010 & 0.666 & 0.670 & 0.678 & 0.634 & 0.709 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
