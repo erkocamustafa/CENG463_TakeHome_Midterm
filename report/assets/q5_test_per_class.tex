@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\caption{Per-class test precision, recall and F1 of all frozen classifiers.}
+\label{tab:q5_test_per_class}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Class & Precision & Recall & F1 & Support \\
+\midrule
+Logistic Regression & 0 (reject) & 0.633 & 0.517 & 0.569 & 1140 \\
+Logistic Regression & 1 (accept) & 0.668 & 0.764 & 0.713 & 1451 \\
+Naive Bayes & 0 (reject) & 0.607 & 0.525 & 0.563 & 1140 \\
+Naive Bayes & 1 (accept) & 0.663 & 0.733 & 0.696 & 1451 \\
+k-NN & 0 (reject) & 0.648 & 0.521 & 0.578 & 1140 \\
+k-NN & 1 (accept) & 0.674 & 0.778 & 0.722 & 1451 \\
+Decision Tree & 0 (reject) & 0.665 & 0.552 & 0.603 & 1140 \\
+Decision Tree & 1 (accept) & 0.689 & 0.782 & 0.733 & 1451 \\
+Random Forest & 0 (reject) & 0.699 & 0.547 & 0.614 & 1140 \\
+Random Forest & 1 (accept) & 0.696 & 0.815 & 0.751 & 1451 \\
+AdaBoost & 0 (reject) & 0.647 & 0.546 & 0.592 & 1140 \\
+AdaBoost & 1 (accept) & 0.682 & 0.766 & 0.721 & 1451 \\
+Gradient Boosting & 0 (reject) & 0.698 & 0.554 & 0.618 & 1140 \\
+Gradient Boosting & 1 (accept) & 0.699 & 0.811 & 0.751 & 1451 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -32,15 +32,13 @@
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
 
-\newcommand{\results}{../results}
-\newcommand{\tab}[2]{\input{\results/#1/tables/#2.tex}}
-\newcommand{\fig}[4][0.72]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\textwidth]{\results/#2/figures/#3.pdf}\caption{#4}\label{fig:#2_#3}\end{figure}}
-\newcommand{\student}[1]{\par\medskip\noindent\fcolorbox{red}{red!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{STUDENT -- write this yourself (interpretation):} #1}}\par\medskip}
+\newcommand{\tab}[2]{\input{assets/#1_#2.tex}}
+\newcommand{\fig}[4][0.72]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\textwidth]{assets/#2_#3.pdf}\caption{#4}\label{fig:#2_#3}\end{figure}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 
 \begin{document}
 \title{CENG 463 Machine Learning -- Take-Home Midterm Report}
-\author{STUDENT NAME \quad (Student ID 300201052)\\[2pt] \small Instructor: Prof.\ Dr.\ Aytu\u{g} Onan \quad Code repository: \url{TODO-REPOSITORY-LINK}}
+\author{Mustafa ERKOCA \quad 300201052\\[2pt] \small Instructor: Prof.\ Dr.\ Aytu\u{g} Onan \quad Code repository: \url{https://github.com/erkocamustafa/CENG463_TakeHome_Midterm}}
 \date{\today}
 \maketitle
 
@@ -123,7 +121,7 @@ In Demo A, computing each participant's acceptance rate on all training rows (IN
 Figure~\ref{fig:protocol} shows the experimental protocol and Table~\ref{tab:q1_failure_mode_evidence} the quantitative evidence for four failure modes.
 
 \begin{figure}[htbp]\centering
-\begin{adjustbox}{max width=\textwidth}\input{\results/q1/figures/protocol_diagram.tex}\end{adjustbox}
+\begin{adjustbox}{max width=\textwidth}\input{assets/q1_protocol_diagram.tex}\end{adjustbox}
 \caption{Experimental protocol for the classification task.}\label{fig:protocol}
 \end{figure}
 \tab{q1}{failure_mode_evidence}
@@ -267,7 +265,7 @@ Entropy and log\_loss give the same results because scikit-learn uses the same c
 \label{sec:errors}
 
 \subsection{Error analysis (Q2e)}
-All 737 misclassified Validation rows of the finalized Q2 candidate (Logistic Regression) were tagged automatically (\code{results/q2/tables/misclassified_val.csv}); 15 rows sampled by error type and confidence are in \code{error_sample_15.csv}.
+All 737 misclassified Validation rows of the finalized Q2 candidate (Logistic Regression) were tagged automatically (\code{results/q2/tables/misclassified_val.csv}); 15 rows sampled by error type and confidence are in \code{error_sample_15.csv}, and the error categories assigned to them are listed in the Appendix (Table~\ref{tab:q2_error_categories}).
 \fig[0.85]{q2}{error_rate_by_category}{Validation error rate per category (numbers: support).}
 \fig[0.6]{q2}{confidence_histogram}{Confidence $|p-0.5|$ of correct and wrong Validation predictions.}
 
@@ -329,7 +327,7 @@ Claude Code (Anthropic, model Claude Opus 5.5) was used, as permitted, for codin
 \section{References and Reproducibility Appendix}
 \label{sec:reproducibility}
 
-\paragraph{Repository:} \url{TODO-REPOSITORY-LINK}
+\paragraph{Repository:} \url{https://github.com/erkocamustafa/CENG463_TakeHome_Midterm}
 
 \paragraph{Commands:} From the repository root (Python 3.10, virtual environment):
 \begin{verbatim}
@@ -372,6 +370,7 @@ python src/q5_selection.py
 \tab{q5}{mcda_sensitivity_dirichlet}
 \tab{q1}{audit_table}
 \tab{q2}{error_rate_by_category}
+\tab{q2}{error_categories}
 \tab{q4}{tree_paths}
 \tab{q3}{coef_compare_families}
 \tab{q5}{test_per_class}

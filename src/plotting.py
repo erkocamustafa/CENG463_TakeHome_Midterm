@@ -47,7 +47,7 @@ def save_figure(figure, question: str, name: str) -> None:
     """Save as PDF and PNG in results/<question>/figures/ and close it."""
     directory = question_directory(question, "figures")
     figure.tight_layout()
-    figure.savefig(directory / f"{name}.pdf")
+    figure.savefig(directory / f"{name}.pdf", metadata={"CreationDate": None})
     figure.savefig(directory / f"{name}.png", dpi=200)
     plt.close(figure)
 

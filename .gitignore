@@ -4,3 +4,4 @@ __pycache__/
 data/raw/*/
 *.zip
 results_reproduction/
+results/*/artifacts/checkpoints/

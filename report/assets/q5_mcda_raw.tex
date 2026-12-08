@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\caption{Raw multi-criteria values per model (costs in seconds and ms per 1,000 rows; rubric scores from config).}
+\label{tab:q5_mcda_raw}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Predictive & Robustness & Interpretability & Training cost & Inference cost & Simplicity \\
+\midrule
+Logistic Regression & 0.661 & 0.949 & 5 & 0.211 & 14.000 & 5 \\
+Naive Bayes & 0.647 & 0.928 & 4 & 0.217 & 16.600 & 5 \\
+k-NN & 0.660 & 0.938 & 2 & 0.184 & 89.886 & 4 \\
+Decision Tree & 0.675 & 0.909 & 5 & 0.195 & 12.680 & 5 \\
+Random Forest & 0.693 & 0.909 & 2 & 4.314 & 52.733 & 3 \\
+AdaBoost & 0.678 & 0.909 & 2 & 0.500 & 18.232 & 3 \\
+Gradient Boosting & 0.694 & 0.890 & 2 & 7.225 & 20.506 & 2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

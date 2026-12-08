@@ -1,6 +1,6 @@
 script,seconds,finished
-q1_data_leakage.py,155.08,2026-12-07T01:03:36
 q5_selection.py,176.06,2026-12-07T11:04:47
 q4_trees_ensembles.py,43.74,2026-12-07T11:05:40
 q3_regression.py,159.03,2026-12-07T11:09:52
-q2_classifiers.py,283.43,2026-12-08T00:20:42
+q1_data_leakage.py,4.92,2026-12-08T18:03:58
+q2_classifiers.py,8.66,2026-12-08T18:04:09

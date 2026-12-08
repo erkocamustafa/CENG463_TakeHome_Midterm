@@ -19,6 +19,7 @@ CAPTIONS = {
     "q2/imbalance_intervention_resampling": "Imbalance intervention: no weighting, class weights and training-only random over/under-sampling (CV on Train and Validation).",
     "q2/imbalance_induced": "Induced imbalance: class 0 subsampled in Train only; Logistic Regression with and without class weighting evaluated on the unchanged Validation set.",
     "q2/error_rate_by_category": "Validation error rate and support per category of selected variables (finalized Q2 candidate).",
+    "q2/error_categories": "The 15 sampled misclassified Validation rows of the finalized Q2 candidate with the student-assigned error category (probability: predicted probability of accepting).",
     "q3/rows_per_material": "Number of rows per material formula in the superconductivity data.",
     "q3/target_quantiles_train": "Quantiles of the critical temperature (K) on Train.",
     "q3/top_correlated_pairs": "The 25 most correlated feature pairs (Pearson r, Train).",

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\caption{Min-max normalized criteria (costs inverted), weighted score and rank with the base weights.}
+\label{tab:q5_mcda_scores}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Predictive & Robustness & Interpretability & Training cost & Inference cost & Simplicity & Score & Rank \\
+\midrule
+Logistic Regression & 0.294 & 1.000 & 1.000 & 0.996 & 0.983 & 1.000 & 0.716 & 1 \\
+Decision Tree & 0.598 & 0.321 & 1.000 & 0.998 & 1.000 & 1.000 & 0.703 & 2 \\
+Random Forest & 0.960 & 0.322 & 0.000 & 0.413 & 0.481 & 0.333 & 0.551 & 3 \\
+AdaBoost & 0.657 & 0.328 & 0.000 & 0.955 & 0.928 & 0.333 & 0.502 & 4 \\
+Gradient Boosting & 1.000 & 0.000 & 0.000 & 0.000 & 0.899 & 0.000 & 0.490 & 5 \\
+Naive Bayes & 0.000 & 0.643 & 0.667 & 0.995 & 0.949 & 1.000 & 0.473 & 6 \\
+k-NN & 0.288 & 0.816 & 0.000 & 1.000 & 0.000 & 0.667 & 0.395 & 7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -18,7 +18,7 @@ import coupon_data
 import evaluation
 import models
 import plotting
-from reporting import question_directory, add_checkpoint_argument, checkpoint, format_mean_std, runtime_logger, set_fresh_run, save_json, save_table, update_summary
+from reporting import question_directory, add_checkpoint_argument, checkpoint, format_mean_std, keep_student_column, runtime_logger, write_latex, set_fresh_run, save_json, save_table, update_summary
 
 QUESTION = "q2"
 TUNED_MODELS = ["logistic_regression", "naive_bayes", "knn"]
@@ -396,8 +396,13 @@ def main() -> None:
     finalized = ranking[0]
     misclassified, sample, finalized_probability = error_analysis(finalized, fitted[finalized], train, train_labels, validation,
                                                                    validation_labels, validation_groups)
-    misclassified.to_csv(question_directory(QUESTION, "tables") / "misclassified_val.csv", index=False)
-    sample.to_csv(question_directory(QUESTION, "tables") / "error_sample_15.csv", index=False)
+    misclassified_path = question_directory(QUESTION, "tables") / "misclassified_val.csv"
+    misclassified = keep_student_column(misclassified, misclassified_path, "student_error_category", list(validation.columns) + ["respondent_id"])
+    misclassified.to_csv(misclassified_path, index=False)
+    sample_path = question_directory(QUESTION, "tables") / "error_sample_15.csv"
+    sample = keep_student_column(sample, sample_path, "student_error_category", list(validation.columns) + ["respondent_id"])
+    sample.to_csv(sample_path, index=False)
+    write_latex(sample[["coupon", "destination", "time", "passenger", "weather", "error_type", "probability_accept", "student_error_category"]], QUESTION, "error_categories")
     breakdown = error_breakdown(validation, validation_labels, predictions[finalized])
     save_table(breakdown, QUESTION, "error_rate_by_category")
     plot_error_breakdown(breakdown)

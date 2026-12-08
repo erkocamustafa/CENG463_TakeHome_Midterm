@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\caption{Dataset audit of the raw coupon data: role, semantic type, missingness, most frequent value and automatic flags per column.}
+\label{tab:q1_audit_table}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllrrrlrl}
+\toprule
+Column & Role & Semantic type & Dtype & N unique & Missing count & Missing percent & Most frequent & Most frequent percent & Flags \\
+\midrule
+destination & feature & nominal & object & 3 & 0 & 0.000 & No Urgent Place & 49.535 &  \\
+passenger & feature & nominal & object & 4 & 0 & 0.000 & Alone & 57.592 &  \\
+weather & feature & nominal & object & 3 & 0 & 0.000 & Sunny & 79.383 &  \\
+temperature & feature & numeric & int64 & 3 & 0 & 0.000 & 80 & 51.466 &  \\
+time & feature & ordinal & object & 5 & 0 & 0.000 & 6PM & 25.465 &  \\
+coupon & feature & nominal & object & 5 & 0 & 0.000 & Coffee House & 31.504 &  \\
+expiration & feature & ordinal & object & 2 & 0 & 0.000 & 1d & 55.905 &  \\
+gender & feature & nominal & object & 2 & 0 & 0.000 & Female & 51.332 &  \\
+age & feature & ordinal & object & 8 & 0 & 0.000 & 21 & 20.916 &  \\
+maritalStatus & feature & nominal & object & 5 & 0 & 0.000 & Married partner & 40.208 &  \\
+has\_children & feature & binary & int64 & 2 & 0 & 0.000 & 0 & 58.586 &  \\
+education & feature & ordinal & object & 6 & 0 & 0.000 & Some college - no degree & 34.303 &  \\
+occupation & feature & nominal & object & 25 & 0 & 0.000 & Unemployed & 14.743 & high cardinality \\
+income & feature & ordinal & object & 9 & 0 & 0.000 & \$25000 - \$37499 & 15.870 &  \\
+car & feature & nominal & object & 5 & 12576 & 99.149 & Scooter and motorcycle & 20.370 & >50\% missing \\
+Bar & feature & ordinal & object & 5 & 107 & 0.844 & never & 41.321 &  \\
+CoffeeHouse & feature & ordinal & object & 5 & 217 & 1.711 & less1 & 27.152 &  \\
+CarryAway & feature & ordinal & object & 5 & 151 & 1.190 & 1\textasciitilde 3 & 37.278 &  \\
+RestaurantLessThan20 & feature & ordinal & object & 5 & 130 & 1.025 & 1\textasciitilde 3 & 42.823 &  \\
+Restaurant20To50 & feature & ordinal & object & 5 & 189 & 1.490 & less1 & 48.635 &  \\
+toCoupon\_GEQ5min & feature & binary & int64 & 1 & 0 & 0.000 & 1 & 100.000 & constant \\
+toCoupon\_GEQ15min & feature & binary & int64 & 2 & 0 & 0.000 & 1 & 56.149 &  \\
+toCoupon\_GEQ25min & feature & binary & int64 & 2 & 0 & 0.000 & 0 & 88.087 &  \\
+direction\_same & feature & binary & int64 & 2 & 0 & 0.000 & 0 & 78.524 &  \\
+direction\_opp & feature & binary & int64 & 2 & 0 & 0.000 & 1 & 78.524 & complement of direction\_same \\
+Y & target & binary (target) & int64 & 2 & 0 & 0.000 & 1 & 56.843 &  \\
+respondent\_id & group & group id & object & 567 & 0 & 0.000 & Rfeee58af5a & 0.867 &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

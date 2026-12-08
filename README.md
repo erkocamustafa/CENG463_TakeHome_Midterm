@@ -94,6 +94,13 @@ Key numbers per question are collected in `results/summary_for_report.md`.
 - Runtimes above come from cold runs. In one reproduction run the Q4 decision-tree grid took 4,710 s instead of ~350 s with identical
   results, most likely because the machine was busy or asleep; timings are hardware- and load-dependent.
 
+## Report
+`report/main.tex` compiles on its own (`pdflatex main.tex` twice, inside `report/`). It reads the tables and figures from
+`report/assets/`, a frozen copy of the files in `results/` taken when the report was written, so rerunning the experiments
+does not change the report (measured fit times always differ slightly between runs, see above). To check a rerun against
+the reported numbers, run it with the environment variable `CENG463_RESULTS` set to another folder and compare that folder
+with `results/` using `src/compare_runs.py`. `python scripts/freeze_report_assets.py` refreshes the copy.
+
 ## Submission
 Put the LaTeX source and compiled PDF in `report/`, then run `bash scripts/make_submission.sh` to build `CENG463_Midterm_300201052.zip`
 (code, tests, results, splits, requirements, README and checksums; raw data excluded).

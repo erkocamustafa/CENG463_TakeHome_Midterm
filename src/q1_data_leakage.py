@@ -21,7 +21,7 @@ import coupon_data
 import plotting
 import preprocessing
 import splits
-from reporting import question_directory, add_checkpoint_argument, checkpoint, format_mean_std, log_change, set_fresh_run, runtime_logger, save_json, save_table, update_summary
+from reporting import question_directory, add_checkpoint_argument, checkpoint, format_mean_std, keep_student_column, log_change, set_fresh_run, runtime_logger, save_json, save_table, update_summary
 
 QUESTION = "q1"
 
@@ -577,7 +577,8 @@ def main() -> None:
     plotting.save_figure(figure, QUESTION, "small_sample_stress")
     summary.append("- Small-sample stress (max deviation pp): " + "; ".join(f"n={row.n} {row.method}: {row.max:.2f}" for row in stress_statistics.itertuples()))
 
-    save_table(preprocessing_family_table(), QUESTION, "preprocessing_by_family")
+    family_path = question_directory(QUESTION, "tables") / "preprocessing_by_family.csv"
+    save_table(keep_student_column(preprocessing_family_table(), family_path, "needed_and_reason", ["model_family"]), QUESTION, "preprocessing_by_family")
 
     columns = coupon_data.feature_columns(decisions["dropped_columns"])
     train_features, train_labels, train_groups = coupon_data.load_coupon_partition("train")

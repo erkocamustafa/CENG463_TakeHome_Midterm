@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\caption{Controlled leakage demonstration on Train: valid pipelines versus INVALID procedures (5 fold reshuffles x 5 folds; Val where applicable).}
+\label{tab:q1_leakage_demo}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllrrrr}
+\toprule
+Demo & Model & Procedure & CV Macro-F1 & CV ROC-AUC & Val Macro-F1 & Val ROC-AUC \\
+\midrule
+A: target-derived feature & LR & valid & 0.659 ± 0.017 & 0.719 ± 0.022 & 0.674 & 0.727 \\
+A: target-derived feature & LR & INVALID\_rate\_on\_all\_rows & 0.736 ± 0.018 & 0.817 ± 0.020 & 0.741 & 0.830 \\
+B: feature selection (real+noise) & LR & valid & 0.658 ± 0.020 & 0.717 ± 0.024 &  &  \\
+B: feature selection (real+noise) & LR & INVALID\_select\_on\_all\_rows & 0.663 ± 0.019 & 0.722 ± 0.024 &  &  \\
+B: feature selection (noise only) & LR & valid & 0.466 ± 0.016 & 0.501 ± 0.014 &  &  \\
+B: feature selection (noise only) & LR & INVALID\_select\_on\_all\_rows & 0.497 ± 0.014 & 0.567 ± 0.016 &  &  \\
+C: preprocessing on all rows & LR & valid & 0.653 ± 0.017 & 0.710 ± 0.022 & 0.671 & 0.717 \\
+C: preprocessing on all rows & LR & INVALID\_scale\_on\_all\_rows & 0.653 ± 0.017 & 0.710 ± 0.023 &  &  \\
+C: preprocessing on all rows & kNN (k=5) & valid & 0.625 ± 0.014 & 0.664 ± 0.016 & 0.624 & 0.679 \\
+C: preprocessing on all rows & kNN (k=5) & INVALID\_scale\_on\_all\_rows & 0.626 ± 0.014 & 0.664 ± 0.015 &  &  \\
+D: group leakage & LR & valid & 0.653 ± 0.017 & 0.710 ± 0.022 &  &  \\
+D: group leakage & LR & INVALID\_row\_level\_folds & 0.681 ± 0.011 & 0.746 ± 0.010 &  &  \\
+D: group leakage & kNN (k=5) & valid & 0.625 ± 0.014 & 0.664 ± 0.016 &  &  \\
+D: group leakage & kNN (k=5) & INVALID\_row\_level\_folds & 0.656 ± 0.009 & 0.709 ± 0.007 &  &  \\
+D: group leakage & RF (default) & valid & 0.683 ± 0.015 & 0.747 ± 0.017 &  &  \\
+D: group leakage & RF (default) & INVALID\_row\_level\_folds & 0.737 ± 0.012 & 0.814 ± 0.007 &  &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

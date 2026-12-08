@@ -79,7 +79,7 @@
 - Induced imbalance class0=5.0% LR weight=None: Val acc 0.584, Macro-F1 0.369, recall0 0.000 (dummy acc 0.584)
 - Induced imbalance class0=5.0% LR weight=balanced: Val acc 0.671, Macro-F1 0.660, recall0 0.594 (dummy acc 0.584)
 - Finalized candidate (rule: best CV Macro-F1): logistic_regression; misclassified Val rows: 737 (FP 449, FN 288); near_threshold 309, high_confidence 40, conflicting_duplicate_in_train 0, rare_category 84
-- Manual error categories are filled in error_sample_15.csv for the 15 sampled misclassified Val rows.
+- TODO(student): interpret (incl. manual categories in error_sample_15.csv)
 
 ## Q3
 - Shape: 21263 rows, 81 features (+ critical_temp, material group id); missing values total: 0

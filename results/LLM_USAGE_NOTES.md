@@ -29,5 +29,3 @@
 - No scientific interpretation or discussion was written by the LLM. Every place needing interpretation is marked
   `TODO(student): interpret` in `results/summary_for_report.md`.
 - MCDA weights and rubric scores in `src/config.py` were placeholder defaults from the student's specification; the student justifies them.
-
-TODO(student): add the prompts used (the specification file plus the follow-up instructions) to the disclosure section.

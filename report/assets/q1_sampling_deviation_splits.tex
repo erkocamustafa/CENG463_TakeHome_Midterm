@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\caption{Absolute deviation (percentage points) of each partition's class-1 share from the full-data share over 200 seeds, per sampling method.}
+\label{tab:q1_sampling_deviation_splits}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrr}
+\toprule
+Method & Partition & Mean & Std & P95 & Max \\
+\midrule
+group\_random & test & 1.403 & 1.017 & 3.140 & 4.983 \\
+group\_random & train & 0.563 & 0.449 & 1.408 & 2.101 \\
+group\_random & val & 1.297 & 1.015 & 3.203 & 4.529 \\
+group\_stratified & test & 1.436 & 1.097 & 3.497 & 4.938 \\
+group\_stratified & train & 0.547 & 0.452 & 1.340 & 2.401 \\
+group\_stratified & val & 1.270 & 1.030 & 3.123 & 5.974 \\
+random & test & 0.679 & 0.502 & 1.564 & 2.680 \\
+random & train & 0.272 & 0.209 & 0.672 & 0.954 \\
+random & val & 0.710 & 0.580 & 1.800 & 2.839 \\
+stratified & test & 0.016 & 0.000 & 0.016 & 0.016 \\
+stratified & train & 0.007 & 0.004 & 0.011 & 0.011 \\
+stratified & val & 0.020 & 0.004 & 0.024 & 0.024 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

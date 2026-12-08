@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\caption{Per-class precision, recall and F1 on Validation.}
+\label{tab:q2_val_per_class}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Class & Precision & Recall & F1 & Support \\
+\midrule
+Dummy & 0 (reject) & 0.000 & 0.000 & 0.000 & 997 \\
+Dummy & 1 (accept) & 0.584 & 1.000 & 0.737 & 1399 \\
+Logistic Regression & 0 (reject) & 0.656 & 0.550 & 0.598 & 997 \\
+Logistic Regression & 1 (accept) & 0.712 & 0.794 & 0.751 & 1399 \\
+Naive Bayes & 0 (reject) & 0.609 & 0.494 & 0.546 & 997 \\
+Naive Bayes & 1 (accept) & 0.682 & 0.773 & 0.725 & 1399 \\
+k-NN & 0 (reject) & 0.652 & 0.525 & 0.581 & 997 \\
+k-NN & 1 (accept) & 0.703 & 0.801 & 0.748 & 1399 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\caption{Single final test evaluation of all frozen classifiers (refit on Train + Validation, threshold 0.5) with 95\% respondent-level bootstrap intervals of Macro-F1.}
+\label{tab:q5_test_results}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+Model & Selected & Accuracy & Macro-F1 & Balanced accuracy & ROC-AUC & PR-AUC class1 & PR-AUC class0 & Brier & Recall class0 & Recall class1 & Macro-F1 ci95 low & Macro-F1 ci95 high \\
+\midrule
+Logistic Regression & True & 0.655 & 0.641 & 0.640 & 0.697 & 0.716 & 0.636 & 0.219 & 0.517 & 0.764 & 0.612 & 0.669 \\
+Naive Bayes & False & 0.641 & 0.629 & 0.629 & 0.677 & 0.699 & 0.611 & 0.235 & 0.525 & 0.733 & 0.603 & 0.655 \\
+k-NN & False & 0.665 & 0.650 & 0.650 & 0.724 & 0.755 & 0.664 & 0.210 & 0.521 & 0.778 & 0.625 & 0.674 \\
+Decision Tree & False & 0.680 & 0.668 & 0.667 & 0.737 & 0.748 & 0.676 & 0.205 & 0.552 & 0.782 & 0.638 & 0.696 \\
+Random Forest & False & 0.697 & 0.682 & 0.681 & 0.760 & 0.789 & 0.715 & 0.197 & 0.547 & 0.815 & 0.651 & 0.713 \\
+AdaBoost & False & 0.669 & 0.657 & 0.656 & 0.722 & 0.749 & 0.660 & 0.220 & 0.546 & 0.766 & 0.630 & 0.682 \\
+Gradient Boosting & False & 0.698 & 0.684 & 0.683 & 0.759 & 0.780 & 0.718 & 0.197 & 0.554 & 0.811 & 0.652 & 0.715 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -73,7 +73,7 @@ def write_latex(table: pd.DataFrame, question: str, name: str) -> None:
         if pd.api.types.is_float_dtype(values):
             latex_table[column] = values.map(lambda value: "" if pd.isna(value) else f"{value:.3f}")
         else:
-            latex_table[column] = values.map(lambda value: "" if pd.isna(value) else MODEL_NAMES.get(value, value) if isinstance(value, str) else value)
+            latex_table[column] = values.map(lambda value: "" if pd.isna(value) else MODEL_NAMES.get(value, value) if isinstance(value, str) else f"{value:g}" if isinstance(value, float) else value)
         longest = latex_table[column].astype(str).str.len().max()
         if numeric or " ± " in str(latex_table[column].iloc[0]):
             alignment += "r"
@@ -106,6 +106,21 @@ def json_default(value):
     if isinstance(value, np.ndarray):
         return value.tolist()
     return str(value)
+
+
+def keep_student_column(table: pd.DataFrame, path: Path, column: str, key_columns: list[str]) -> pd.DataFrame:
+    """Copy entries the student already wrote into a saved table, so a rerun does not erase them."""
+    if not path.exists():
+        return table
+    saved = pd.read_csv(path)
+    if column not in saved.columns:
+        return table
+    text = saved[column].fillna("").astype(str).str.strip()
+    filled = saved[(text != "") & ~text.str.startswith("TODO")]
+    written = dict(zip(map(tuple, filled[key_columns].astype(str).values), filled[column]))
+    table = table.copy()
+    table[column] = [written.get(key, current) for key, current in zip(map(tuple, table[key_columns].astype(str).values), table[column])]
+    return table
 
 
 def update_summary(question: str, lines: list[str]) -> None:

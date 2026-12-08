@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\caption{Default threshold versus the threshold maximising out-of-fold Macro-F1 on Train, applied once to Validation.}
+\label{tab:q2_threshold_analysis}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Threshold type & Threshold & Oof Macro-F1 at threshold & Val Macro-F1 & Val accuracy & Val recall class0 & Val recall class1 \\
+\midrule
+Logistic Regression & default & 0.500 & 0.665 & 0.674 & 0.692 & 0.550 & 0.794 \\
+Logistic Regression & oof\_tuned & 0.530 & 0.670 & 0.673 & 0.685 & 0.590 & 0.753 \\
+k-NN & default & 0.500 & 0.655 & 0.665 & 0.686 & 0.525 & 0.801 \\
+k-NN & oof\_tuned & 0.540 & 0.663 & 0.672 & 0.684 & 0.592 & 0.750 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
