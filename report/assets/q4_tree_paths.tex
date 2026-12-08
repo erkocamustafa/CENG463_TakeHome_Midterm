@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \caption{Root-to-leaf paths of the depth-3 decision tree with Train support, class counts, prediction and leaf accuracy on Validation.}
 \label{tab:q4_tree_paths}
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}rrrlrr}
+\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.0cm}rrrlrr}
 \toprule
-Rule & Train samples & Train reject & Train accept & Prediction & Val samples & Leaf Val accuracy \\
+\thead{Rule} & \thead{Train\\samples} & \thead{Train\\reject} & \thead{Train\\accept} & \thead{Prediction} & \thead{Val\\samples} & \thead{Leaf Val\\accuracy} \\
 \midrule
 coupon in \{missing/unknown, Bar, Carry out \& Take away, Coffee House, Restaurant(20-50)\} AND CoffeeHouse in \{missing/unknown, never, less1\} AND coupon in \{missing/unknown, Bar, Carry out \& Take away\} & 1352 & 599 & 753 & accept & 418 & 0.596 \\
 coupon in \{missing/unknown, Bar, Carry out \& Take away, Coffee House, Restaurant(20-50)\} AND CoffeeHouse in \{missing/unknown, never, less1\} AND coupon in \{Coffee House, Restaurant(20-50), Restaurant(<20)\} & 1717 & 1100 & 617 & reject & 506 & 0.660 \\

@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \caption{Dataset audit of the raw coupon data: role, semantic type, missingness, most frequent value and automatic flags per column.}
 \label{tab:q1_audit_table}
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=\textwidth,center}
 \begin{tabular}{llllrrrlrl}
 \toprule
-Column & Role & Semantic type & Dtype & N unique & Missing count & Missing percent & Most frequent & Most frequent percent & Flags \\
+\thead{Column} & \thead{Role} & \thead{Semantic\\type} & \thead{Dtype} & \thead{N unique} & \thead{Missing\\count} & \thead{Missing\\percent} & \thead{Most\\frequent} & \thead{Most frequent\\percent} & \thead{Flags} \\
 \midrule
 destination & feature & nominal & object & 3 & 0 & 0.000 & No Urgent Place & 49.535 &  \\
 passenger & feature & nominal & object & 4 & 0 & 0.000 & Alone & 57.592 &  \\

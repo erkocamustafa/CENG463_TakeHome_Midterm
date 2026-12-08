@@ -10,7 +10,8 @@ in the LaTeX report (`report/`).
 | Q1, Q2, Q4, Q5 (classification) | In-Vehicle Coupon Recommendation, 12,684 rows, binary target `Y` | UCI id 603, DOI 10.24432/C5GS4P; Wang et al., JMLR 18(70), 2017 | CC BY 4.0 |
 | Q3 (regression) | Superconductivity Data, 21,263 rows, target `critical_temp` (K) | UCI id 464, DOI 10.24432/C53P47; Hamidieh, Comput. Mater. Sci. 154, 2018 | CC BY 4.0 |
 
-Raw data is not included; `src/download_data.py` downloads it and `data/raw/CHECKSUMS.txt` holds the SHA-256 of each CSV.
+The submission ZIP includes the raw CSV files in `data/raw/` (both datasets are CC BY 4.0), so the download step can be skipped;
+the Git repository does not include them. `src/download_data.py` downloads them and `data/raw/CHECKSUMS.txt` holds the SHA-256 of each CSV.
 
 ## Setup
 ```
@@ -103,4 +104,4 @@ with `results/` using `src/compare_runs.py`. `python scripts/freeze_report_asset
 
 ## Submission
 Put the LaTeX source and compiled PDF in `report/`, then run `bash scripts/make_submission.sh` to build `CENG463_Midterm_300201052.zip`
-(code, tests, results, splits, requirements, README and checksums; raw data excluded).
+(report, code, tests, results, raw data with checksums, splits, requirements and README).

@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \caption{Paired bootstrap of the Macro-F1 difference between two models (B = 10,000) with row- and respondent-level resampling.}
 \label{tab:q5_paired_bootstrap}
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=\textwidth,center}
 \begin{tabular}{llllrrrrrr}
 \toprule
-Model a & Model b & Predictions & Sampling unit & Resamples & N units & Delta Macro-F1 & Ci95 low & Ci95 high & Fraction delta gt0 \\
+\thead{Model a} & \thead{Model b} & \thead{Predictions} & \thead{Sampling\\unit} & \thead{Resamples} & \thead{N units} & \thead{Delta\\Macro-F1} & \thead{Ci95 low} & \thead{Ci95 high} & \thead{Fraction\\delta gt0} \\
 \midrule
 Gradient Boosting & Random Forest & validation & row & 10000 & 2396 & 0.009 & -0.003 & 0.020 & 0.929 \\
 Gradient Boosting & Random Forest & validation & respondent (cluster) & 10000 & 110 & 0.009 & -0.004 & 0.021 & 0.911 \\

@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \caption{Regression metrics in Kelvin on Train (resubstitution), 5-fold group CV (mean and standard deviation) and Validation.}
 \label{tab:q3_reg_val_metrics}
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=\textwidth,center}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-Model & Train MAE & Train RMSE & Train R2 & CV MAE & CV RMSE & CV R2 & Val MAE & Val RMSE & Val R2 \\
+\thead{Model} & \thead{Train MAE} & \thead{Train\\RMSE} & \thead{Train R2} & \thead{CV MAE} & \thead{CV RMSE} & \thead{CV R2} & \thead{Val MAE} & \thead{Val RMSE} & \thead{Val R2} \\
 \midrule
 Dummy & 29.277 & 34.248 & 0.000 & 29.282 ± 0.731 & 34.244 ± 0.700 & -0.000 ± 0.000 & 29.424 & 34.378 & -0.000 \\
 OLS & 13.199 & 17.318 & 0.744 & 13.427 ± 0.312 & 17.545 ± 0.411 & 0.737 ± 0.010 & 13.541 & 18.140 & 0.722 \\

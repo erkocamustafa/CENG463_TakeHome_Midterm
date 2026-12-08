@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds CENG463_Midterm_<StudentID>.zip (without raw data). Put the LaTeX source and PDF in report/ first.
+# Builds CENG463_Midterm_<StudentID>.zip (with raw data). Put the LaTeX source and PDF in report/ first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 STUDENT_ID="${1:-300201052}"
@@ -12,7 +12,7 @@ rm -f "$ARCHIVE"
 import sys, zipfile
 from pathlib import Path
 items = ["report", "src", "tests", "results", "scripts", "requirements.txt", "requirements-lock.txt", "README.md",
-         "docs/CENG463_Midterm_ClaudeCode_Prompt.md", "data/raw/CHECKSUMS.txt", "data/splits"]
+         "docs/CENG463_Midterm_ClaudeCode_Prompt.md", "data/raw", "data/splits"]
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as archive:
     for item in map(Path, items):
         paths = [item] if item.is_file() else [path for path in item.rglob("*") if path.is_file()]

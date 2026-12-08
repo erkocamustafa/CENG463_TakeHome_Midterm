@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \caption{Validation Macro-F1 under increasing corruption (mean of 5 masks), normalized area under the degradation curve and relative drop at p = 0.3.}
 \label{tab:q5_robustness_summary}
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=\textwidth,center}
 \begin{tabular}{llrrrrrrr}
 \toprule
-Scenario & Model & Macro-F1 p0 & Macro-F1 p0.1 & Macro-F1 p0.2 & Macro-F1 p0.3 & Macro-F1 p0.5 & Normalized AUC & Relative drop at 0.3 \\
+\thead{Scenario} & \thead{Model} & \thead{Macro-F1\\p0} & \thead{Macro-F1\\p0.1} & \thead{Macro-F1\\p0.2} & \thead{Macro-F1\\p0.3} & \thead{Macro-F1\\p0.5} & \thead{Normalized\\AUC} & \thead{Relative drop\\at 0.3} \\
 \midrule
 category\_corruption & AdaBoost & 0.688 & 0.651 & 0.620 & 0.590 & 0.539 & 0.884 & 0.141 \\
 category\_corruption & Decision Tree & 0.689 & 0.651 & 0.615 & 0.582 & 0.523 & 0.873 & 0.155 \\

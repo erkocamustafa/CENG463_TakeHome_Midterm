@@ -1,5 +1,6 @@
 """Compare every CSV table and the summary of two results folders (reproducibility check)."""
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +51,7 @@ def main() -> None:
     parser.add_argument("second", type=Path)
     parser.add_argument("--tolerance", type=float, default=1e-9)
     arguments = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
     differences, missing, compared = compare_tables(arguments.first, arguments.second, arguments.tolerance)
     first_summary = summary_lines(arguments.first / "summary_for_report.md")
     second_summary = set(summary_lines(arguments.second / "summary_for_report.md"))

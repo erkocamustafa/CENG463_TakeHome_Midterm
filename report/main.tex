@@ -1,21 +1,60 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.4cm,right=2.4cm,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[utf8]{inputenc}
+\usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{makecell}
 \usepackage{adjustbox}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{placeins}
 \usepackage{amsmath}
-\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\PassOptionsToPackage{obeyspaces}{url}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \extrafloats{150}
 
-% Compact float placement: allow more and larger floats per text page, smaller gaps around them.
+% ---------- Colours and headings ----------
+\definecolor{accent}{RGB}{0,70,140}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{8pt plus 2pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{5pt plus 2pt}
+\titlespacing*{\paragraph}{0pt}{8pt plus 2pt minus 2pt}{0.8em}
+
+% ---------- Page style ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CENG 463 Machine Learning -- Take-Home Midterm}
+\fancyhead[R]{\small M.\ Erkoca (300201052)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Paragraphs, lists, captions ----------
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt,margin=0.5cm}
+\captionsetup[table]{position=top}
+
+% ---------- Tables: centred, small, readable headers ----------
+\AtBeginEnvironment{table}{\centering\small}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\theadfont}{\bfseries\footnotesize}
+\renewcommand{\theadalign}{cb}
+\setlength{\tabcolsep}{5pt}
+
+% Float placement: allow more and larger floats per page, smaller gaps around them.
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
@@ -23,24 +62,30 @@
 \setcounter{topnumber}{4}
 \setcounter{bottomnumber}{3}
 \setcounter{totalnumber}{6}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
 \makeatletter
 \setlength{\@fptop}{0pt}
-\setlength{\@fpsep}{12pt plus 2pt}
+\setlength{\@fpsep}{14pt plus 2pt}
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
 
 \newcommand{\tab}[2]{\input{assets/#1_#2.tex}}
 \newcommand{\fig}[4][0.72]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\textwidth]{assets/#2_#3.pdf}\caption{#4}\label{fig:#2_#3}\end{figure}}
-\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
 
 \begin{document}
-\title{CENG 463 Machine Learning -- Take-Home Midterm Report}
-\author{Mustafa ERKOCA \quad 300201052\\[2pt] \small Instructor: Prof.\ Dr.\ Aytu\u{g} Onan \quad Code repository: \url{https://github.com/erkocamustafa/CENG463_TakeHome_Midterm}}
-\date{\today}
-\maketitle
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries CENG 463 Machine Learning}\\[4pt]
+{\Large Take-Home Midterm Report}\\[12pt]
+{\large Mustafa ERKOCA \quad\textbar\quad 300201052}\\[4pt]
+Instructor: Prof.\ Dr.\ Aytu\u{g} Onan\\[2pt]
+Code repository: \url{https://github.com/erkocamustafa/CENG463_TakeHome_Midterm}\\[2pt]
+\today
+\end{center}
+\vspace{4pt}
 
 \begin{abstract}
 This project presents a machine learning workflow with five parts: data audit and leakage control, classification, regression, trees and ensembles, and robustness, uncertainty and model selection. Two datasets were used: In-Vehicle Coupon Recommendation and Superconductivity. To prevent leakage, the coupon data was split by participant ID and the superconductivity data by material formula. The test set was used only once, after all settings and selection rules were frozen. In classification, logistic regression, chosen by multi-criteria decision analysis (MCDA), reached a test Macro-F1 of 0.641, ROC-AUC of 0.697 and accuracy of 0.655. In regression, random forest, chosen by the lowest CV RMSE, reached a test MAE of 5.256 K, RMSE of 9.949 K and $R^2$ of 0.915. Group-based validation and rules frozen before testing helped avoid optimistic results caused by leakage, and allowed a fair comparison of predictive power, robustness and interpretability.\par\medskip
@@ -121,7 +166,7 @@ In Demo A, computing each participant's acceptance rate on all training rows (IN
 Figure~\ref{fig:protocol} shows the experimental protocol and Table~\ref{tab:q1_failure_mode_evidence} the quantitative evidence for four failure modes.
 
 \begin{figure}[htbp]\centering
-\begin{adjustbox}{max width=\textwidth}\input{assets/q1_protocol_diagram.tex}\end{adjustbox}
+\begin{adjustbox}{max width=0.9\textwidth,center}\input{assets/q1_protocol_diagram.tex}\end{adjustbox}
 \caption{Experimental protocol for the classification task.}\label{fig:protocol}
 \end{figure}
 \tab{q1}{failure_mode_evidence}
@@ -159,10 +204,10 @@ The representation for each model depends on how the model uses the features. LR
 \begin{table}[htbp]
 \caption{Search spaces. Selection metric: Macro-F1 (classification, 5-fold group CV on Train) and RMSE (regression, 5-fold GroupKFold on Train).}
 \label{tab:grids}
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lll}
+\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{10.5cm}r}
 \toprule
-Model & Search space & Configs \\
+\thead{Model} & \thead{Search space} & \thead{Configs} \\
 \midrule
 Logistic Regression & representation \{one-hot, ordinal ranks\} $\times$ $C\in\{10^{-3},\dots,10^{2}\}$ (6) $\times$ class weight \{none, balanced\} & 24 \\
 Naive Bayes & variant \{Categorical, Bernoulli\} $\times$ $\alpha\in\{0.01,0.1,0.5,1,2,5,10\}$ $\times$ fit prior \{yes, no\} & 28 \\

@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \caption{Tree models and the Q2 reference: CV and Validation scores, fit time (median of 3, full Train) and inference time (median of 5, ms per 1,000 rows, n\_jobs = 1).}
 \label{tab:q4_q4_comparison}
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=\textwidth,center}
 \begin{tabular}{lrrrrrr}
 \toprule
-Model & CV Macro-F1 & Val Macro-F1 & Val accuracy & Val ROC-AUC & Fit time s & Inference ms per 1,000 rows \\
+\thead{Model} & \thead{CV\\Macro-F1} & \thead{Val\\Macro-F1} & \thead{Val\\accuracy} & \thead{Val\\ROC-AUC} & \thead{Fit time\\s} & \thead{Inference ms per\\1,000 rows} \\
 \midrule
 Decision Tree & 0.685 ± 0.026 & 0.689 & 0.706 & 0.735 & 0.195 & 13.258 \\
 Random Forest & 0.696 ± 0.024 & 0.701 & 0.722 & 0.772 & 4.291 & 49.016 \\

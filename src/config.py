@@ -20,6 +20,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_RAW = PROJECT_ROOT / "data" / "raw"
 DATA_SPLITS = PROJECT_ROOT / "data" / "splits"
 RESULTS = Path(os.environ.get("CENG463_RESULTS", PROJECT_ROOT / "results"))
+RESULTS.mkdir(parents=True, exist_ok=True)
 COUPON_CSV = DATA_RAW / "coupon" / "in-vehicle-coupon-recommendation.csv"
 SUPERCON_TRAIN_CSV = DATA_RAW / "superconductivity" / "train.csv"
 SUPERCON_UNIQUE_CSV = DATA_RAW / "superconductivity" / "unique_m.csv"

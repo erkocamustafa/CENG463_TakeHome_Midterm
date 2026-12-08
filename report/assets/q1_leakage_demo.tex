@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \caption{Controlled leakage demonstration on Train: valid pipelines versus INVALID procedures (5 fold reshuffles x 5 folds; Val where applicable).}
 \label{tab:q1_leakage_demo}
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=\textwidth,center}
 \begin{tabular}{lllrrrr}
 \toprule
-Demo & Model & Procedure & CV Macro-F1 & CV ROC-AUC & Val Macro-F1 & Val ROC-AUC \\
+\thead{Demo} & \thead{Model} & \thead{Procedure} & \thead{CV\\Macro-F1} & \thead{CV\\ROC-AUC} & \thead{Val\\Macro-F1} & \thead{Val\\ROC-AUC} \\
 \midrule
 A: target-derived feature & LR & valid & 0.659 ± 0.017 & 0.719 ± 0.022 & 0.674 & 0.727 \\
 A: target-derived feature & LR & INVALID\_rate\_on\_all\_rows & 0.736 ± 0.018 & 0.817 ± 0.020 & 0.741 & 0.830 \\
